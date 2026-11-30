@@ -3,127 +3,1370 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Flexarion - Log de développement</title>
-    <meta name="description" content="Découvrez Flexarion, studio de développement indépendant basé à Aix-en-Provence. Plongez dans notre premier jeu de science-fiction.">
-    <link rel="stylesheet" href="style.css">
-    <script src="script.js" defer></script>
+    <title>Flexarion — Devlogs de Starlight Café</title>
+    <meta name="description" content="Le journal de bord de Flexarion : menu, paramètres, easter egg et premier chapitre de Starlight Café, racontés par le studio d’Aix-en-Provence.">
+    <link rel="canonical" href="https://bulut-melissa-25006748.github.io/flexarion/devlog.html">
+    <meta name="theme-color" content="#1B1633">
+
+    <meta property="og:locale" content="fr_FR">
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="Flexarion">
+    <meta property="og:title" content="Flexarion — Devlogs de Starlight Café">
+    <meta property="og:description" content="Le journal de bord de Flexarion : menu, paramètres, easter egg et premier chapitre de Starlight Café, racontés par le studio d’Aix-en-Provence.">
+    <meta property="og:url" content="https://bulut-melissa-25006748.github.io/flexarion/devlog.html">
+    <meta property="og:image" content="https://bulut-melissa-25006748.github.io/flexarion/images/logo-flexarion.svg">
+
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Flexarion — Devlogs de Starlight Café">
+    <meta name="twitter:description" content="Le journal de bord de Flexarion : menu, paramètres, easter egg et premier chapitre de Starlight Café, racontés par le studio d’Aix-en-Provence.">
+
+    <link rel="icon" type="image/svg+xml" href="images/logo-flexarion.svg">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600;700&family=Nunito:ital,wght@0,400;0,600;0,700;0,800;1,400&family=Space+Grotesk:wght@400;500;700&display=swap" rel="stylesheet">
+    <style>
+/* ==========================================================================
+   1. JETONS DE DESIGN
+   ========================================================================== */
+:root {
+    /* Ciel */
+    --nuit: #1B1633;
+    --nuit-2: #2A1F4D;
+    --encre: #161026;
+
+    /* Comptoir */
+    --creme: #FFF6E8;
+    --cacao: #3E272B;
+    --texte-creme: #2B1E1A;
+
+    /* Hologramme */
+    --holo: #13233A;
+    --texte-clair: #F6F2FF;
+
+    /* Accents de l'univers */
+    --menthe: #8FF0B8;
+    --cyan: #4CE0D2;
+    --jaune: #FFD166;
+    --corail: #FF9B7B;
+    --violet: #B388EB;
+
+    /* Variantes à fort contraste pour les fonds crème */
+    --cyan-encre: #0A6A63;
+    --brique: #8A3F2B;
+    --alerte: #A32D1D;
+
+    /* Typographies */
+    --police-titre: "Fredoka", "Baloo 2", "Trebuchet MS", system-ui, sans-serif;
+    --police-ui: "Space Grotesk", "Trebuchet MS", system-ui, sans-serif;
+    --police-texte: "Nunito", "Segoe UI", system-ui, sans-serif;
+
+    /* Formes */
+    --bord: 3px solid var(--encre);
+    --rayon: 20px;
+    --pad-panneau: clamp(1.25rem, 3vw, 2.25rem);
+    --etoile: polygon(50% 0, 61% 35%, 98% 35%, 68% 57%, 79% 91%, 50% 70%, 21% 91%, 32% 57%, 2% 35%, 39% 35%);
+
+    /* Contexte par défaut : texte clair sur le ciel de nuit.
+       Chaque surface (crème, holo, pied de page) redéfinit ces variables. */
+    --texte: var(--texte-clair);
+    --titre: var(--texte-clair);
+    --lien: var(--menthe);
+    --puce: var(--jaune);
+}
+
+
+/* ==========================================================================
+   2. BASE & TYPOGRAPHIE
+   ========================================================================== */
+*, *::before, *::after { box-sizing: border-box; }
+
+[hidden] { display: none !important; }
+
+/* Le ciel est porté par <html> pour que les étoiles (pseudo-éléments de body,
+   fixes, z-index -1) restent visibles au-dessus du dégradé. */
+html {
+    background-color: var(--nuit);
+    background-image:
+            radial-gradient(60rem 40rem at 88% -6%, rgba(179, 136, 235, .30), transparent 62%),
+            radial-gradient(50rem 38rem at 4% 38%, rgba(76, 224, 210, .13), transparent 64%),
+            radial-gradient(46rem 32rem at 96% 78%, rgba(255, 155, 123, .11), transparent 62%),
+            linear-gradient(180deg, var(--nuit) 0%, var(--nuit-2) 100%);
+    background-attachment: fixed;
+    scroll-behavior: smooth;
+    scroll-padding-top: 7rem;
+    -webkit-text-size-adjust: 100%;
+}
+
+body {
+    margin: 0;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    font-family: var(--police-texte);
+    font-size: clamp(1.02rem, .98rem + .25vw, 1.14rem);
+    line-height: 1.7;
+    color: var(--texte);
+    overflow-wrap: break-word;
+}
+
+main { flex: 1; overflow-x: clip; }
+
+/* Étoiles en CSS pur : deux calques de tuiles, le second scintille doucement. */
+body::before,
+body::after {
+    content: "";
+    position: fixed;
+    inset: 0;
+    z-index: -1;
+    pointer-events: none;
+}
+
+body::before {
+    background-image:
+            radial-gradient(circle 1.4px at 23px 41px, rgba(246, 242, 255, .95) 0 70%, transparent 100%),
+            radial-gradient(circle 1px at 97px 133px, rgba(246, 242, 255, .75) 0 70%, transparent 100%),
+            radial-gradient(circle 1.7px at 171px 19px, rgba(246, 242, 255, .9) 0 70%, transparent 100%),
+            radial-gradient(circle 1.2px at 211px 177px, rgba(179, 136, 235, .95) 0 70%, transparent 100%),
+            radial-gradient(circle 1px at 61px 209px, rgba(246, 242, 255, .65) 0 70%, transparent 100%);
+    background-size: 251px 233px;
+}
+
+body::after {
+    background-image:
+            radial-gradient(circle 1.6px at 41px 83px, rgba(255, 209, 102, .95) 0 70%, transparent 100%),
+            radial-gradient(circle 1.2px at 143px 211px, rgba(246, 242, 255, .9) 0 70%, transparent 100%),
+            radial-gradient(circle 1.8px at 263px 47px, rgba(76, 224, 210, .9) 0 70%, transparent 100%),
+            radial-gradient(circle 1.2px at 311px 251px, rgba(246, 242, 255, .85) 0 70%, transparent 100%),
+            radial-gradient(circle 1.4px at 197px 131px, rgba(255, 155, 123, .85) 0 70%, transparent 100%);
+    background-size: 337px 293px;
+    animation: scintille 6s ease-in-out infinite alternate;
+}
+
+@keyframes scintille {
+    from { opacity: .22; }
+    to   { opacity: 1; }
+}
+
+img, svg, video { display: block; max-width: 100%; height: auto; }
+
+button, input, select, textarea { font: inherit; }
+
+h1, h2, h3, h4 {
+    margin: 0 0 .6em;
+    font-family: var(--police-titre);
+    font-weight: 600;
+    line-height: 1.15;
+    color: var(--titre);
+    text-wrap: balance;
+}
+
+h1 { font-size: clamp(2.3rem, 6vw, 4.3rem); font-weight: 700; }
+h2 { font-size: clamp(1.7rem, 3.6vw, 2.6rem); }
+h3 { font-size: clamp(1.25rem, 2.4vw, 1.6rem); }
+h4 { font-size: 1.15rem; }
+
+p { margin: 0 0 1.1em; }
+p:last-child { margin-bottom: 0; }
+
+strong { font-weight: 800; }
+
+mark {
+    padding: 0 .25em;
+    border-radius: 4px;
+    background: var(--jaune);
+    color: var(--encre);
+}
+
+code {
+    padding: .1em .45em;
+    border-radius: 6px;
+    background: rgba(76, 224, 210, .16);
+    font-family: var(--police-ui);
+    font-size: .92em;
+}
+
+/* Liens dans le contenu : couleur selon la surface (variable --lien). */
+:where(main, .site-footer) a:not(.btn) {
+    color: var(--lien);
+    text-decoration: underline;
+    text-decoration-thickness: 2px;
+    text-underline-offset: .2em;
+}
+
+:where(main, .site-footer) a:not(.btn):hover {
+    background: var(--jaune);
+    color: var(--encre);
+    border-radius: 3px;
+    box-shadow: 0 0 0 3px var(--jaune);
+    text-decoration-color: transparent;
+}
+
+/* Les liens externes portent un petit repère (le texte pour lecteurs d'écran est ajouté par script.js). */
+main a[target="_blank"]:not(.btn)::after {
+    content: "\2197\FE0E";
+    margin-left: .15em;
+    font-size: .72em;
+    vertical-align: .25em;
+    text-decoration: none;
+    display: inline-block;
+}
+
+/* Étoile décorative devant un titre de section */
+.titre-etoile::before {
+    content: "";
+    display: inline-block;
+    width: .62em;
+    height: .62em;
+    margin-right: .45em;
+    background: var(--jaune);
+    clip-path: var(--etoile);
+    vertical-align: .08em;
+}
+
+.chapeau { font-size: 1.2em; font-weight: 600; line-height: 1.6; }
+
+/* Listes à puces en étoiles */
+.liste-etoiles {
+    display: grid;
+    gap: .55rem;
+    margin: 0 0 1.1em;
+    padding: 0;
+    list-style: none;
+}
+
+.liste-etoiles li { position: relative; padding-left: 1.9rem; }
+
+.liste-etoiles li::before {
+    content: "";
+    position: absolute;
+    left: 0;
+    top: .38em;
+    width: 1.1rem;
+    height: 1.1rem;
+    background: var(--puce);
+    clip-path: var(--etoile);
+}
+
+blockquote {
+    margin: 1.6rem 0;
+    padding: 1rem 1.3rem;
+    border-left: 6px solid var(--corail);
+    border-radius: 0 14px 14px 0;
+    background: rgba(255, 155, 123, .15);
+    font-style: italic;
+}
+
+blockquote p { margin: 0; }
+blockquote cite { display: block; margin-top: .5rem; font: 700 .92rem var(--police-ui); font-style: normal; }
+
+/* Encart : s'adapte à la surface grâce à currentColor */
+.encart {
+    margin: 1.6rem 0;
+    padding: 1.1rem 1.3rem;
+    border: 2px dashed color-mix(in srgb, currentColor 45%, transparent);
+    border-radius: 14px;
+}
+
+.encart > :first-child { margin-top: 0; }
+
+
+/* ==========================================================================
+   3. ACCESSIBILITÉ
+   ========================================================================== */
+.sr-only {
+    position: absolute !important;
+    width: 1px;
+    height: 1px;
+    margin: -1px;
+    padding: 0;
+    overflow: hidden;
+    clip: rect(0 0 0 0);
+    white-space: nowrap;
+    border: 0;
+}
+
+:focus-visible {
+    outline: 3px solid var(--jaune);
+    outline-offset: 3px;
+    border-radius: 4px;
+}
+
+/* Sur crème, le jaune manque de contraste : on passe au vert profond. */
+.panneau-comptoir :focus-visible,
+.bulle :focus-visible { outline-color: var(--cyan-encre); }
+
+.lien-evitement {
+    position: absolute;
+    top: .6rem;
+    left: .6rem;
+    z-index: 100;
+    padding: .7rem 1.1rem;
+    border: var(--bord);
+    border-radius: 12px;
+    background: var(--jaune);
+    color: var(--encre);
+    font: 700 1rem var(--police-ui);
+    transform: translateY(-200%);
+}
+
+.lien-evitement:focus { transform: none; }
+
+
+/* ==========================================================================
+   4. EN-TÊTE & ENSEIGNE NÉON
+   ========================================================================== */
+.site-header {
+    position: sticky;
+    top: 0;
+    z-index: 50;
+    border-bottom: 3px solid var(--encre);
+    background: rgba(22, 16, 38, .93);
+    box-shadow: 0 3px 0 rgba(76, 224, 210, .32);
+    backdrop-filter: blur(8px);
+}
+
+/* Guirlande lumineuse accrochée sous l'en-tête */
+.site-header::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    right: 0;
+    top: calc(100% + 3px);
+    height: 16px;
+    pointer-events: none;
+    background:
+            radial-gradient(circle 4px at 10px 10px, var(--jaune) 0 60%, transparent 100%) 0 0 / 68px 16px repeat-x,
+            radial-gradient(circle 4px at 10px 10px, var(--corail) 0 60%, transparent 100%) 17px 0 / 68px 16px repeat-x,
+            radial-gradient(circle 4px at 10px 10px, var(--cyan) 0 60%, transparent 100%) 34px 0 / 68px 16px repeat-x,
+            radial-gradient(circle 4px at 10px 10px, var(--violet) 0 60%, transparent 100%) 51px 0 / 68px 16px repeat-x,
+            linear-gradient(rgba(246, 242, 255, .35), rgba(246, 242, 255, .35)) 0 4px / 100% 2px no-repeat;
+    filter: drop-shadow(0 0 4px rgba(255, 209, 102, .55));
+}
+
+.entete-interieur {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    width: min(100% - 2rem, 1240px);
+    margin-inline: auto;
+    padding-block: .65rem;
+}
+
+.logo-lien { display: block; line-height: 0; flex: none; }
+.logo-lien img { width: auto; height: clamp(40px, 5.2vw, 54px); }
+
+.nav-principale ul {
+    display: flex;
+    gap: .65rem;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+/* Chaque lien est un tube néon d'une couleur de l'univers */
+.nav-principale a {
+    --neon: var(--cyan);
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+    padding: .45rem 1.05rem;
+    border: 2px solid var(--neon);
+    border-radius: 999px;
+    background: rgba(22, 16, 38, .75);
+    color: var(--texte-clair);
+    font: 700 1rem var(--police-ui);
+    text-decoration: none;
+    text-shadow: 0 0 8px var(--neon);
+    box-shadow: 0 0 10px var(--neon), inset 0 0 8px rgba(255, 255, 255, .06);
+    box-shadow: 0 0 10px color-mix(in srgb, var(--neon) 70%, transparent), inset 0 0 8px rgba(255, 255, 255, .06);
+    transition: transform .15s ease, box-shadow .15s ease, background-color .15s ease;
+    animation: allumage 1.2s steps(1, end) backwards;
+    animation-delay: calc(var(--i, 0) * .22s);
+}
+
+.nav-principale li:nth-child(1) a { --neon: var(--cyan);   --i: 0; }
+.nav-principale li:nth-child(2) a { --neon: var(--corail); --i: 1; }
+.nav-principale li:nth-child(3) a { --neon: var(--jaune);  --i: 2; }
+.nav-principale li:nth-child(4) a { --neon: var(--violet); --i: 3; }
+.nav-principale li:nth-child(5) a { --neon: var(--menthe); --i: 4; }
+
+.nav-principale a:hover {
+    transform: translateY(-2px);
+    background: color-mix(in srgb, var(--neon) 18%, rgba(22, 16, 38, .85));
+    box-shadow: 0 0 18px var(--neon);
+    box-shadow: 0 0 18px var(--neon), 0 0 34px color-mix(in srgb, var(--neon) 45%, transparent);
+}
+
+/* Page courante : le tube est allumé à fond */
+.nav-principale a[aria-current="page"] {
+    background: var(--neon);
+    color: var(--encre);
+    text-shadow: none;
+    box-shadow: 0 0 16px var(--neon);
+    box-shadow: 0 0 16px var(--neon), 0 0 36px color-mix(in srgb, var(--neon) 50%, transparent);
+}
+
+/* L'enseigne s'allume au chargement : un scintillement, puis plus rien ne bouge. */
+@keyframes allumage {
+    0%   { opacity: .15; }
+    10%  { opacity: 1; }
+    16%  { opacity: .25; }
+    26%  { opacity: 1; }
+    32%  { opacity: .55; }
+    40%, 100% { opacity: 1; }
+}
+
+.nav-toggle {
+    display: none;
+    position: relative;
+    flex: none;
+    width: 48px;
+    height: 48px;
+    padding: 0;
+    border: 2px solid var(--cyan);
+    border-radius: 14px;
+    background: rgba(22, 16, 38, .75);
+    box-shadow: 0 0 10px rgba(76, 224, 210, .5);
+    cursor: pointer;
+}
+
+.nav-toggle-barre,
+.nav-toggle-barre::before,
+.nav-toggle-barre::after {
+    position: absolute;
+    width: 22px;
+    height: 3px;
+    border-radius: 3px;
+    background: var(--cyan);
+    transition: transform .2s ease, background-color .2s ease;
+}
+
+.nav-toggle-barre { top: 20px; left: 11px; }
+.nav-toggle-barre::before { content: ""; top: -7px; left: 0; }
+.nav-toggle-barre::after  { content: ""; top: 7px;  left: 0; }
+
+.nav-toggle[aria-expanded="true"] .nav-toggle-barre { background: transparent; }
+.nav-toggle[aria-expanded="true"] .nav-toggle-barre::before { transform: translateY(7px) rotate(45deg); }
+.nav-toggle[aria-expanded="true"] .nav-toggle-barre::after  { transform: translateY(-7px) rotate(-45deg); }
+
+
+/* ==========================================================================
+   5. MISE EN PAGE
+   ========================================================================== */
+.conteneur { width: min(100% - 2.4rem, 1120px); margin-inline: auto; }
+.conteneur--etroit { width: min(100% - 2.4rem, 820px); margin-inline: auto; }
+
+.bloc { padding-block: clamp(2.2rem, 5vw, 4rem); }
+
+.grille { display: grid; gap: 1.6rem; }
+.grille--2 { grid-template-columns: repeat(auto-fit, minmax(min(100%, 340px), 1fr)); }
+.grille--3 { grid-template-columns: repeat(auto-fit, minmax(min(100%, 260px), 1fr)); }
+
+.deux-colonnes {
+    display: grid;
+    grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr);
+    gap: clamp(1.5rem, 4vw, 3rem);
+    align-items: center;
+}
+
+.centre { text-align: center; }
+
+.actions { display: flex; flex-wrap: wrap; gap: 1rem; margin-top: 1.6rem; }
+
+.puces { display: flex; flex-wrap: wrap; gap: .5rem; margin: 1rem 0; padding: 0; list-style: none; }
+
+/* Planche de bois : séparateur de sections */
+.planche {
+    width: min(100% - 2.4rem, 1120px);
+    height: 22px;
+    margin: 0 auto;
+    border: var(--bord);
+    border-radius: 8px;
+    background:
+            linear-gradient(180deg, rgba(255, 246, 232, .14), transparent 45%, rgba(22, 16, 38, .3)),
+            repeating-linear-gradient(90deg, #4A2F33 0 140px, #3E272B 140px 280px);
+    box-shadow: 0 5px 0 rgba(76, 224, 210, .28);
+}
+
+/* Utilitaires de couleur d'ombre (héritée par les boutons et bulles du panneau) */
+.ombre-cyan   { --ombre-couleur: var(--cyan); }
+.ombre-encre  { --ombre-couleur: var(--encre); }
+.ombre-corail { --ombre-couleur: var(--corail); }
+.ombre-violet { --ombre-couleur: var(--violet); }
+.ombre-jaune  { --ombre-couleur: var(--jaune); }
+
+
+/* ==========================================================================
+   6. BOUTONS & BADGES
+   ========================================================================== */
+.btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: .5rem;
+    min-height: 48px;
+    padding: .8rem 1.4rem;
+    border: var(--bord);
+    border-radius: 14px;
+    background: var(--menthe);
+    color: var(--encre);
+    font: 700 1.05rem/1.1 var(--police-titre);
+    text-align: center;
+    text-decoration: none;
+    box-shadow: 5px 5px 0 var(--ombre-couleur, var(--cyan));
+    cursor: pointer;
+    transition: transform .12s ease, box-shadow .12s ease;
+}
+
+.btn:hover { transform: translate(-2px, -2px); box-shadow: 7px 7px 0 var(--ombre-couleur, var(--cyan)); }
+
+/* Le bouton s'enfonce quand on appuie */
+.btn:active { transform: translate(4px, 4px); box-shadow: 1px 1px 0 var(--ombre-couleur, var(--cyan)); }
+
+.btn--cyan   { background: var(--cyan); }
+.btn--corail { background: var(--corail); }
+.btn--jaune  { background: var(--jaune); }
+.btn--violet { background: var(--violet); }
+.btn--creme  { background: var(--creme); }
+.btn--mini   { min-height: 40px; padding: .5rem .95rem; font-size: .95rem; box-shadow: 3px 3px 0 var(--ombre-couleur, var(--cyan)); }
+
+.btn[disabled] { opacity: .6; cursor: progress; }
+
+.badge {
+    display: inline-flex;
+    align-items: center;
+    gap: .35rem;
+    padding: .38rem .75rem;
+    border: 2px solid var(--encre);
+    border-radius: 999px;
+    background: var(--jaune);
+    color: var(--encre);
+    font: 700 .85rem/1 var(--police-ui);
+    box-shadow: 2px 2px 0 var(--encre);
+}
+
+.badge--menthe  { background: var(--menthe); }
+.badge--cyan    { background: var(--cyan); }
+.badge--corail  { background: var(--corail); }
+.badge--violet  { background: var(--violet); }
+.badge--chaude  { background: var(--corail); }
+.badge--froide  { background: var(--cyan); }
+
+
+/* ==========================================================================
+   7. PANNEAUX : COMPTOIR (CRÈME ET BOIS) & HOLOGRAPHIQUE (CYAN)
+   ========================================================================== */
+.panneau-comptoir {
+    --texte: var(--texte-creme);
+    --titre: var(--cacao);
+    --lien: var(--cyan-encre);
+    --puce: var(--corail);
+    position: relative;
+    padding: var(--pad-panneau);
+    border: var(--bord);
+    border-radius: var(--rayon);
+    background: var(--creme);
+    color: var(--texte);
+    box-shadow: 5px 5px 0 var(--ombre-couleur, var(--cyan));
+}
+
+.panneau-comptoir > :first-child { margin-top: 0; }
+
+/* Carte de menu : liseré pointillé intérieur, comme un tableau de café */
+.carte-menu::before {
+    content: "";
+    position: absolute;
+    inset: 8px;
+    border: 2px dashed rgba(62, 39, 43, .32);
+    border-radius: 13px;
+    pointer-events: none;
+}
+
+.carte-menu { padding: calc(var(--pad-panneau) + 6px); }
+
+/* Petite pancarte en bois, à utiliser avec parcimonie */
+.etiquette-bois {
+    display: inline-block;
+    margin-bottom: 1rem;
+    padding: .5rem .9rem;
+    border: var(--bord);
+    border-radius: 10px;
+    background: var(--cacao);
+    color: var(--creme);
+    font: 700 .95rem/1 var(--police-ui);
+    box-shadow: 3px 3px 0 var(--encre);
+    transform: rotate(-1.5deg);
+}
+
+.panneau-holo {
+    --texte: var(--texte-clair);
+    --titre: var(--texte-clair);
+    --lien: var(--menthe);
+    --puce: var(--jaune);
+    --c: var(--cyan);
+    position: relative;
+    padding: var(--pad-panneau);
+    border: 2px solid var(--c);
+    border-radius: 14px;
+    background:
+            repeating-linear-gradient(0deg, rgba(76, 224, 210, .045) 0 2px, transparent 2px 5px),
+            linear-gradient(160deg, rgba(19, 35, 58, .94), rgba(14, 26, 46, .9));
+    color: var(--texte);
+    box-shadow: 0 0 22px rgba(76, 224, 210, .30), inset 0 0 28px rgba(76, 224, 210, .09);
+    backdrop-filter: blur(3px);
+}
+
+.panneau-holo > :first-child { margin-top: 0; }
+
+/* Coins stylisés : quatre équerres lumineuses */
+.panneau-holo::before {
+    content: "";
+    position: absolute;
+    inset: -7px;
+    pointer-events: none;
+    background:
+            linear-gradient(var(--c), var(--c)) 0 0 / 26px 4px no-repeat,
+            linear-gradient(var(--c), var(--c)) 0 0 / 4px 26px no-repeat,
+            linear-gradient(var(--c), var(--c)) 100% 0 / 26px 4px no-repeat,
+            linear-gradient(var(--c), var(--c)) 100% 0 / 4px 26px no-repeat,
+            linear-gradient(var(--c), var(--c)) 0 100% / 26px 4px no-repeat,
+            linear-gradient(var(--c), var(--c)) 0 100% / 4px 26px no-repeat,
+            linear-gradient(var(--c), var(--c)) 100% 100% / 26px 4px no-repeat,
+            linear-gradient(var(--c), var(--c)) 100% 100% / 4px 26px no-repeat;
+    filter: drop-shadow(0 0 5px var(--c));
+}
+
+.panneau-holo--violet { --c: var(--violet); box-shadow: 0 0 22px rgba(179, 136, 235, .32), inset 0 0 28px rgba(179, 136, 235, .09); }
+.panneau-holo--corail { --c: var(--corail); box-shadow: 0 0 22px rgba(255, 155, 123, .30), inset 0 0 28px rgba(255, 155, 123, .08); }
+
+/* Barre de titre d'un écran holographique */
+.holo-entete {
+    display: flex;
+    align-items: center;
+    gap: .6rem;
+    margin-bottom: 1rem;
+    padding-bottom: .75rem;
+    border-bottom: 1px dashed rgba(76, 224, 210, .45);
+    color: var(--c);
+    font: 700 1rem var(--police-ui);
+}
+
+.holo-entete::before {
+    content: "";
+    width: .7rem;
+    height: .7rem;
+    border-radius: 50%;
+    background: var(--menthe);
+    box-shadow: 0 0 10px var(--menthe);
+}
+
+
+/* ==========================================================================
+   8. HERO « FENÊTRE SUR L'ESPACE »
+   Les étoiles du body sont fixes : elles défilent derrière la vitre, comme dehors.
+   ========================================================================== */
+.hero { padding-block: clamp(2.6rem, 5vw, 4.2rem) clamp(1.4rem, 3vw, 2.4rem); }
+
+.fenetre {
+    position: relative;
+    padding: 14px 14px 0;
+    border: var(--bord);
+    border-bottom: 0;
+    border-radius: 26px 26px 0 0;
+    background: linear-gradient(180deg, #4A2F33, #3E272B);
+    box-shadow: 8px 0 0 var(--encre), 0 0 70px rgba(179, 136, 235, .26);
+}
+
+.fenetre-vitre {
+    position: relative;
+    isolation: isolate;
+    display: grid;
+    grid-template-columns: minmax(0, 1.7fr) minmax(0, 1fr);
+    align-items: center;
+    min-height: clamp(380px, 46vw, 520px);
+    overflow: hidden;
+    border: var(--bord);
+    border-radius: 14px 14px 0 0;
+    background:
+            linear-gradient(115deg, transparent 0 14%, rgba(255, 255, 255, .05) 14% 26%, transparent 26%),
+            radial-gradient(80% 60% at 85% 105%, rgba(255, 155, 123, .36), transparent 70%),
+            radial-gradient(60% 55% at 92% 0%, rgba(179, 136, 235, .5), transparent 70%),
+            linear-gradient(180deg, rgba(18, 14, 38, .62), rgba(75, 47, 122, .52));
+}
+
+/* Montants de la fenêtre : un vertical, un horizontal côté droit */
+.fenetre-vitre::before,
+.fenetre-vitre::after {
+    content: "";
+    position: absolute;
+    z-index: 2;
+    pointer-events: none;
+    background: linear-gradient(90deg, #4A2F33, #3E272B 50%, #33201F);
+    border: 3px solid var(--encre);
+}
+
+.fenetre-vitre::before { top: -3px; bottom: -3px; left: 63%; width: 14px; transform: translateX(-50%); border-block: 0; }
+.fenetre-vitre::after  { left: 63%; right: -3px; top: 50%; height: 14px; transform: translateY(-50%); border-inline: 0; background: linear-gradient(180deg, #4A2F33, #3E272B 50%, #33201F); }
+
+.fenetre-contenu { position: relative; z-index: 3; padding: clamp(1.6rem, 4vw, 3rem); }
+
+.fenetre-contenu h1 {
+    color: var(--creme);
+    text-shadow: 3px 3px 0 var(--encre), 6px 6px 0 var(--violet);
+}
+
+.fenetre--compacte .fenetre-vitre { min-height: clamp(280px, 32vw, 340px); }
+.fenetre--compacte .lune-deco { display: none; }
+
+/* Planète annelée : anneau derrière (z -1) et moitié avant devant (::after) */
+.planete-deco {
+    position: absolute;
+    top: 10%;
+    right: 10%;
+    width: clamp(90px, 11vw, 130px);
+    aspect-ratio: 1;
+    border-radius: 50%;
+    background:
+            radial-gradient(circle at 32% 28%, rgba(255, 255, 255, .45), transparent 34%),
+            linear-gradient(160deg, var(--violet), var(--corail));
+    border: 3px solid var(--encre);
+    box-shadow: 0 0 40px rgba(179, 136, 235, .55);
+}
+
+.planete-deco::before,
+.planete-deco::after {
+    content: "";
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: 220%;
+    height: 46%;
+    border: 8px solid var(--jaune);
+    border-radius: 50%;
+    box-shadow: 0 0 0 3px var(--encre);
+    transform: translate(-50%, -50%) rotate(-20deg);
+    pointer-events: none;
+}
+
+.planete-deco::before { z-index: -1; }
+.planete-deco::after { z-index: 1; clip-path: inset(50% 0 0 0); }
+
+.lune-deco {
+    position: absolute;
+    right: 14%;
+    bottom: 16%;
+    width: 48px;
+    aspect-ratio: 1;
+    border: 3px solid var(--encre);
+    border-radius: 50%;
+    background:
+            radial-gradient(circle 6px at 35% 40%, rgba(62, 39, 43, .16) 90%, transparent 100%),
+            radial-gradient(circle 4px at 64% 66%, rgba(62, 39, 43, .14) 90%, transparent 100%),
+            #FFF1D0;
+    box-shadow: 0 0 22px rgba(255, 241, 208, .6);
+}
+
+/* Rebord de fenêtre en bois, avec une tasse qui fume */
+.fenetre-rebord {
+    position: relative;
+    height: 30px;
+    margin: 0 -23px;
+    border: var(--bord);
+    border-radius: 0 0 12px 12px;
+    background: linear-gradient(180deg, #5A3A3F, #3E272B);
+    box-shadow: 6px 6px 0 var(--encre);
+}
+
+.tasse {
+    position: absolute;
+    bottom: calc(100% - 3px);
+    left: 12%;
+    width: 56px;
+    height: 44px;
+    border: var(--bord);
+    border-radius: 4px 4px 24px 24px;
+    background: linear-gradient(180deg, var(--creme) 0 70%, var(--corail) 70%);
+}
+
+.tasse::before {
+    content: "";
+    position: absolute;
+    top: 7px;
+    right: -20px;
+    width: 20px;
+    height: 22px;
+    border: var(--bord);
+    border-left: 0;
+    border-radius: 0 16px 16px 0;
+}
+
+.tasse::after {
+    content: "";
+    position: absolute;
+    top: -30px;
+    left: 11px;
+    width: 4px;
+    height: 18px;
+    border-radius: 4px;
+    background: rgba(246, 242, 255, .75);
+    box-shadow: 15px -6px 0 rgba(246, 242, 255, .75), 30px 0 0 rgba(246, 242, 255, .75);
+    animation: vapeur 3.4s ease-in-out infinite;
+}
+
+@keyframes vapeur {
+    0%, 100% { transform: translateY(0); opacity: .85; }
+    50%      { transform: translateY(-8px); opacity: .25; }
+}
+
+
+/* ==========================================================================
+   9. BARISTA ALIEN & BULLES DE DIALOGUE
+   ========================================================================== */
+.barista {
+    display: flex;
+    align-items: flex-end;
+    gap: 1.6rem;
+    margin-top: 2rem;
+    isolation: isolate;
+}
+
+.barista-avatar {
+    position: relative;
+    flex: none;
+    width: 92px;
+    height: 92px;
+    margin: 34px 0 0 6px;
+    padding: 0;
+    border: var(--bord);
+    border-radius: 50%;
+    appearance: none;
+    cursor: pointer;
+    transform-origin: 50% 100%;
+    background:
+            radial-gradient(circle 1.7px at 33% 38%, #fff 90%, transparent 100%),
+            radial-gradient(circle 1.7px at 71% 38%, #fff 90%, transparent 100%),
+            radial-gradient(ellipse 5px 7px at 31% 44%, var(--encre) 88%, transparent 100%),
+            radial-gradient(ellipse 5px 7px at 69% 44%, var(--encre) 88%, transparent 100%),
+            radial-gradient(circle 6px at 17% 68%, rgba(255, 155, 123, .9) 85%, transparent 100%),
+            radial-gradient(circle 6px at 83% 68%, rgba(255, 155, 123, .9) 85%, transparent 100%),
+            var(--menthe);
+    box-shadow: 4px 4px 0 var(--ombre-couleur, var(--cyan));
+}
+
+/* Les deux antennes, derrière la tête (z-index -1 dans le contexte du .barista) */
+.barista-avatar::before {
+    content: "";
+    position: absolute;
+    z-index: -1;
+    top: -34px;
+    left: 8px;
+    right: 8px;
+    height: 54px;
+    background:
+            radial-gradient(circle at 50% 50%, var(--jaune) 0 4.5px, var(--encre) 5px 7px, transparent 7.5px) 0 0 / 14px 14px no-repeat,
+            radial-gradient(circle at 50% 50%, var(--jaune) 0 4.5px, var(--encre) 5px 7px, transparent 7.5px) 100% 0 / 14px 14px no-repeat,
+            linear-gradient(var(--encre), var(--encre)) 5.5px 12px / 3px 40px no-repeat,
+            linear-gradient(var(--encre), var(--encre)) calc(100% - 5.5px) 12px / 3px 40px no-repeat;
+}
+
+/* Le sourire */
+.barista-avatar::after {
+    content: "";
+    position: absolute;
+    left: 50%;
+    bottom: 20px;
+    width: 28px;
+    height: 14px;
+    border-bottom: 4px solid var(--encre);
+    border-radius: 0 0 30px 30px;
+    transform: translateX(-50%);
+}
+
+.barista-avatar:active { transform: translateY(3px); }
+
+.barista-secoue { animation: secouer .5s ease; }
+
+@keyframes secouer {
+    0%, 100% { transform: rotate(0); }
+    25%      { transform: rotate(-9deg); }
+    60%      { transform: rotate(7deg); }
+}
+
+.bulle {
+    --lien: var(--cyan-encre);
+    position: relative;
+    max-width: 36rem;
+    margin: 0 0 .6rem;
+    padding: 1rem 1.25rem;
+    border: var(--bord);
+    border-radius: 20px;
+    background: var(--creme);
+    color: var(--texte-creme);
+    font-weight: 700;
+    box-shadow: 4px 4px 0 var(--ombre-couleur, var(--cyan));
+}
+
+/* Queue de la bulle, pointée vers le barista */
+.bulle::before,
+.bulle::after {
+    content: "";
+    position: absolute;
+    width: 0;
+    height: 0;
+    border-style: solid;
+    border-color: transparent;
+}
+
+.bulle::before { left: -24px; bottom: 16px; border-width: 10px 14px 10px 10px; border-right-color: var(--encre); }
+.bulle::after  { left: -18px; bottom: 19px; border-width: 7px 11px 7px 7px; border-right-color: var(--creme); }
+
+
+/* ==========================================================================
+   12. ROADMAP, FAQ, TICKETS, ÉQUIPE, FICHES, ARTICLES (extraits utilisés par devlog)
+   ========================================================================== */
+.roadmap,
+.chronologie {
+    position: relative;
+    margin: 0;
+    padding: 0 0 0 2.6rem;
+    list-style: none;
+}
+
+.roadmap::before,
+.chronologie::before {
+    content: "";
+    position: absolute;
+    top: .5rem;
+    bottom: .5rem;
+    left: .8rem;
+    width: 3px;
+    background: repeating-linear-gradient(180deg, var(--cyan) 0 8px, transparent 8px 14px);
+}
+
+.roadmap-etape,
+.chronologie-etape { position: relative; padding-bottom: 1.5rem; }
+.roadmap-etape:last-child,
+.chronologie-etape:last-child { padding-bottom: 0; }
+
+.roadmap-etape::before,
+.chronologie-etape::before {
+    content: "";
+    position: absolute;
+    top: .3rem;
+    left: calc(-1.8rem + 1.5px);
+    width: 22px;
+    height: 22px;
+    border: 3px solid var(--cyan);
+    border-radius: 50%;
+    background: var(--nuit);
+    transform: translateX(-50%);
+}
+
+.chronologie-etape::before { background: var(--corail); border-color: var(--corail); }
+
+.roadmap-etape h3,
+.chronologie-etape h3 { margin: 0 0 .3rem; font-size: 1.3rem; }
+
+.roadmap-etape p,
+.chronologie-etape p { margin: 0 0 .4rem; }
+
+.panneau-comptoir .chronologie::before { background: repeating-linear-gradient(180deg, var(--cacao) 0 8px, transparent 8px 14px); }
+.panneau-comptoir .chronologie-etape::before { border-color: var(--encre); background: var(--jaune); }
+
+.ticket-entete {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: .4rem .8rem;
+    margin-bottom: .9rem;
+    padding-bottom: .7rem;
+    border-bottom: 2px dashed rgba(62, 39, 43, .45);
+    color: var(--cacao);
+    font: 700 .9rem var(--police-ui);
+}
+
+.ticket:nth-child(odd)  { transform: rotate(-.7deg); }
+.ticket:nth-child(even) { transform: rotate(.6deg); }
+.ticket h3 { margin-bottom: .5rem; }
+
+.signature { margin-top: 1.8rem; font: 600 1.2rem var(--police-titre); }
+
+
+/* ==========================================================================
+   14. PIED DE PAGE
+   ========================================================================== */
+.site-footer {
+    --texte: var(--creme);
+    --titre: var(--creme);
+    --lien: var(--jaune);
+    position: relative;
+    margin-top: clamp(2.5rem, 6vw, 4.5rem);
+    padding-top: 12px;
+    border-top: var(--bord);
+    background: var(--cacao);
+    color: var(--texte);
+}
+
+.site-footer::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 12px;
+    border-bottom: var(--bord);
+    background: repeating-linear-gradient(90deg, var(--corail) 0 32px, var(--creme) 32px 64px);
+}
+
+.footer-grille {
+    display: grid;
+    grid-template-columns: 1.4fr 1fr 1fr;
+    gap: 2rem;
+    padding-block: 2.4rem 1.8rem;
+}
+
+.footer-logo img { width: auto; height: 46px; margin-bottom: 1rem; }
+.footer-titre { margin: 0 0 .7rem; color: var(--titre); font: 600 1.2rem var(--police-titre); }
+.footer-liste { margin: 0; padding: 0; list-style: none; display: grid; gap: .45rem; }
+.footer-grille p { font-size: .98rem; }
+
+.footer-bas {
+    padding-block: 1.1rem 1.4rem;
+    border-top: 2px dashed rgba(255, 246, 232, .3);
+    font-size: .92rem;
+}
+
+
+/* ==========================================================================
+   RESPONSIVE
+   ========================================================================== */
+@media (max-width: 900px) {
+    .entete-interieur { flex-wrap: wrap; }
+    .nav-principale { flex-basis: 100%; }
+    .nav-principale ul { flex-wrap: wrap; justify-content: center; }
+    .footer-grille { grid-template-columns: 1fr 1fr; }
+    .footer-grille > :first-child { grid-column: 1 / -1; }
+}
+
+@media (max-width: 860px) {
+    .deux-colonnes { grid-template-columns: 1fr; }
+    .fenetre-vitre { grid-template-columns: 1fr; min-height: 0; }
+    .fenetre-vitre::before,
+    .fenetre-vitre::after,
+    .lune-deco { display: none; }
+    .planete-deco { top: 18px; right: 46px; width: 64px; }
+    .fenetre-contenu { padding-top: 6.4rem; }
+    .fenetre--compacte .fenetre-vitre { min-height: 0; }
+}
+
+@media (max-width: 640px) {
+    .barista-avatar { width: 76px; height: 76px; margin-top: 30px; }
+    .barista { gap: 1.3rem; }
+    .fenetre { padding: 10px 10px 0; border-radius: 20px 20px 0 0; }
+    .fenetre-rebord { margin: 0 -19px; }
+    .tasse { left: 8%; }
+    .fenetre-contenu h1 { text-shadow: 2px 2px 0 var(--encre), 4px 4px 0 var(--violet); }
+    .actions .btn { flex: 1 1 100%; }
+    .footer-grille { grid-template-columns: 1fr; }
+    .ticket:nth-child(odd),
+    .ticket:nth-child(even) { transform: none; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+    *, *::before, *::after {
+        animation-duration: .001ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: .001ms !important;
+    }
+}
+
+</style>
+    
+    <script type="application/ld+json">
+        {
+            "@context": "https://schema.org",
+            "@type": "Blog",
+            "name": "Devlogs de Starlight Café — Flexarion",
+            "url": "https://bulut-melissa-25006748.github.io/flexarion/devlog.html",
+            "inLanguage": "fr-FR",
+            "publisher": {
+                "@type": "Organization",
+                "name": "Flexarion",
+                "url": "https://bulut-melissa-25006748.github.io/flexarion/",
+                "logo": {
+                    "@type": "ImageObject",
+                    "url": "https://bulut-melissa-25006748.github.io/flexarion/images/logo-flexarion.svg"
+                }
+            },
+            "blogPost": [
+                {
+                    "@type": "BlogPosting",
+                    "headline": "Le jeu ne fait plus bluescreen",
+                    "datePublished": "2026-11-16T10:52:00+01:00",
+                    "author": { "@type": "Organization", "name": "Flexarion" },
+                    "mainEntityOfPage": "https://bulut-melissa-25006748.github.io/flexarion/devlog.html#log-menu"
+                },
+                {
+                    "@type": "BlogPosting",
+                    "headline": "Les paramètres arrivent : sauvez vos oreilles",
+                    "datePublished": "2026-11-20T09:08:00+01:00",
+                    "author": { "@type": "Organization", "name": "Flexarion" },
+                    "mainEntityOfPage": "https://bulut-melissa-25006748.github.io/flexarion/devlog.html#log-parametres"
+                },
+                {
+                    "@type": "BlogPosting",
+                    "headline": "Le lien de contact n’appelle plus le 15",
+                    "datePublished": "2026-11-29T08:43:00+01:00",
+                    "author": { "@type": "Organization", "name": "Flexarion" },
+                    "mainEntityOfPage": "https://bulut-melissa-25006748.github.io/flexarion/devlog.html#log-contact"
+                },
+                {
+                    "@type": "BlogPosting",
+                    "headline": "Le premier chapitre est en ligne",
+                    "datePublished": "2026-11-30T16:35:00+01:00",
+                    "author": { "@type": "Organization", "name": "Flexarion" },
+                    "mainEntityOfPage": "https://bulut-melissa-25006748.github.io/flexarion/devlog.html#log-histoire-2"
+                }
+            ]
+        }
+    </script>
 </head>
 <body>
-    <header>
-        <h1>Logs de développement de StarlightCafé</h1>
-        <p>
-            Bienvenue sur notre page pour garder tous nos fans informés de l'avancement de notre jeu absoluement incroyable.<br>
-            Ici vous retrouverez tous les logs, parfois par notre équipe de communication ou encore par nos développeurs directement.        
-        </p>
-    </header>
+<!-- APERÇU : CSS intégré, logo provisoire, sans script.js. Ne pas publier. -->
+<a class="lien-evitement" href="#contenu">Aller directement au contenu</a>
 
-    <nav>
-        <ul>
-            <li><a href="index.html">Accueil</a></li>
-            <li><a href="studio.html">Le studio</a></li>
-            <li><a href="jeu.html">Notre jeu SF</a></li>
-        </ul>
-    </nav>
-    
-    <main>
-        <article>
-            <h2>Log du 2026-11-16 -- 10h52</h2>
-            <h3>Menu principal</h3>
-            <p>
-                Salut salut petites étoiles,<br>
-                Voici notre première mise à jour de Starlight Café! 
-                Nous étions impatient de pouvoir vous annoncer que vous allez enfin pouvoir lancer le jeu et accédez au menu principal!<br>
-                Lancer le jeu ne vous fera plus bluescreen! Et vous pourrez enfin voir notre magnifique arrière plan de menu!
-                Vous avez même la possibilité de survoler les différentes options et de les voir s'illuminer. 
-                Parce qu'à Flexarion, on s'applique à illuminer vos journées et mettres des paillettes dans vos vies.
-                Notre petit studio situé à l'<a href="https://iut.univ-amu.fr/fr">IUT d'aix</a> fait de son mieux!<br>
-                Notre graphiste travaille sans relâche pour vous fournir une qualité graphique inégalée! <br>
-                Et notre équipe de développeurs fait des nuits blanches pour que vous puissiez les voir le plus tôt possible!<br>
-                Sans exagération, nos développeurs ne sont pas autorisés à quitter les bureaux tant qu'ils n'ont pas encore fini une nouvelle fonctionnalitée! <br>
-                Est-ce que cela respecte les droits du travail? Ha ha! <br>
-                --si vous êtes d'un syndicat, merci de contacter notre juriste pour de plus amples <a href="https://www.legifrance.gouv.fr/codes/texte_lc/LEGITEXT000006072050/">informations</a>.-- <br> 
-                <br>
-                Sur ce, nous vous souhaitez une journée stélaire et pleine de <a href="https://fr.wikipedia.org/wiki/Magie_(surnaturel)">magie!</a><br>
-                --<a href="https://www.imdb.com/fr-ca/title/tt1645170/">CEO</a>
-            </p>
-        </article>
-        <article>
-            <h2>Log du 2026-11-20 -- 9h08</h2>
-            <h3>Paramètres</h3>
-            <p>
-                Chères étoiles,<br>
-                Nous vous avons écouté, nous avons eu beaucoup de retour sur le fait que se délecter de notre tout nouveau menu était impossible due au niveau sonore. <br>
-                Nous sommes ravie de vous annoncer l'arrivé des paramètres! Vous allez maintenant pouvoir lancer le jeu et régler le niveau sonore afin de préserver votre ouïe.
-                A Flexarion nous cherchons toujours à vous fournir une expérience plus mémorable. Nous vous remercions pour vos retours qui sont notre plus grande source de motivation.
-                L'équipe audio vient aussi de finir une toute nouvelle bande son pour le jeu, 
-                vous pourrez l'écouter en restant exactement 4h42m05s sur le menu avant de cliquer sur paramètres. <br><br>
-                Comme d'habitude, nous vous souhaitons une journée stélaire et pleine de magie. <br>
-                --<a href="https://fr.wikipedia.org/wiki/Dictature">CEO</a>
-            </p>
-            <h2>Log du 2026-11-20 -- 12h53</h2>
-            <h3>Menu principal</h3>
-            <p>
-                Easter egg! Cliquer sur le bouton <a href="https://code.travail.gouv.fr/droit-du-travail">HELP</a> est maitenant fonctionnel. <br>
-                Essayez-le! <br>
-                Maintenant!<br>
-                S'il vous plaît!<br>
-                --équipe de dév.
-            </p>
-            <h2>Log du 2026-11-20 -- 19h46</h2>
-            <h3>Menu principal</h3>
-            <p>
-                Mes chères étoiles,<br>
-                Suite à vos retours, notre équipe de développement a résolue l'erreur lié à l'affichage d'un message de détresse lorsque le bouton HELP était cliqué!<br>
-                Aucune crainte, le bouton HELP n'est, à nouveau, plus fonctionnel. <br><br>
-                Passez une journée stélaire et pleine de magie!<br>
-                --<a href="https://www.allocine.fr/film/fichefilm_gen_cfilm=145083.html">CEO</a>
-            </p>
-        </article>
-        <article>
-            <h2>Log du 2026-11-29 -- 8h43</h2>
-            <h3>Contact</h3>
-            <p>
-                Chères petites étoiles,<br>
-                Vous nous avez fais remonter que notre lien de contact redirigeait vers le numéro d'urgence 15. <br>
-                Ceci a été réglé, nous vous remercions pour votre vigilance et votre confiance durant cette phase de développement!<br>
-                Le contact du menu principal est maintenant opérationnel! <br>
-                N'hésitez pas à nous envoyer des petits e-mails pour nous dire à quel point vous êtes impatients de payer pour notre jeu.
-                Nous augmenterons le prix d'après le nombre d'e-mail reçu, donc pour le bien être de nos salariés, veuillez envoyer des e-mails.
-                Sinon ils n'auront pas assez d'argent pour s'acheter des cadeaux de Noël!<br><br>
-                Passez une journée stélaire et pleine de magie!<br>
-                --<a href="https://www.imdb.com/fr-ca/title/tt1645170/">CEO</a> avec un salaire de 8 500€/semaine.
-            </p>
-        </article>
-        <article>
-            <h2>Log du 2026-11-30 -- 10h59</h2>
-            <h3>Histoire</h3>
-            <p>
-                Salut les étoiles,<br>
-                Les design du premier personnage est publié, j'attends le retour de l'équipe de dév pour que vous puissiez le découvrir.
-                J'aime particulièrement ce design, c'est celui qui a inspiré le jeu en premier lieu.
-                N'hésitez pas à nous faire des retour via le contact ou les réseaux!<br>
-                <a href="https://www.instagram.com/flexarionstudio/">Notre instagram</a><br><br>
-                
-                --Mélissa - graphiste
-            </p>
-            <h2>Log du 2026-11-30 -- 16h35</h2>
-            <h3>Histoire</h3>
-            <p>
-                Chères petites étoiles, <br>
-                Nous étions impatients de pouvoir vous annoncer la mise en ligne du premier chaptire!
-                Vous pouvez déjà cliquer sur l'écran pour faire passer les dialogues.<br>
-                Le chapitre d'introduction vous donnera une idée du gameplay et vous donnera les contrôles qui seront éventuellement ajoutés!<br>
-                Vous pourrez enfin rencontrer Glob, la figure de mentor qui vous guidera tout au long de l'histoire!
-                Glob est votre patron, par conséquent n'oubliez pas de vous montrer chaleureux et respectueux avec lui. 
-                Après tout Glob ne veut que votre bien! <br>
-                J'ai l'honneur d'avoir inspiré le personnage de Glob, vous pouvez donc vous attendre à un personnage profond, attachant, sympathique,
-                plein de surprise et avec un design des plus sophistiqué.<br>
-                Nous avons déjà commencé la production de peluche, T-shirt, sac et autres goodies à son effigie.<br>
-                Après tout Glob sera définitivement le personnage favori de nombreux fans!<br><br>
-                Passez une journée stélaire et pleine de magie!<br>
-                --<a href="https://www.imdb.com/fr-ca/title/tt1645170/">CEO</a>
-            </p>
-        </article>
-    </main>
+<header class="site-header">
+    <div class="entete-interieur">
+        <a class="logo-lien" href="index.html" aria-label="Flexarion — Retour à l'accueil">
+            <img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAyNTYgNTQiIHdpZHRoPSIyNTYiIGhlaWdodD0iNTQiPjx0ZXh0IHg9IjAiIHk9IjQwIiBmb250LWZhbWlseT0iVHJlYnVjaGV0IE1TLEFyaWFsLHNhbnMtc2VyaWYiIGZvbnQtd2VpZ2h0PSI3MDAiIGZvbnQtc2l6ZT0iMzgiIGZpbGw9IiNGNkYyRkYiPkZMRVhBUklPTjwvdGV4dD48L3N2Zz4=" alt="Logo Flexarion avec anneau orbital, Saturne et mascotte alien verte" width="256" height="54">
+        </a>
+
+        <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="menu-principal" aria-label="Ouvrir le menu">
+            <span class="nav-toggle-barre" aria-hidden="true"></span>
+        </button>
+
+        <nav class="nav-principale" id="menu-principal" aria-label="Navigation principale">
+            <ul>
+                <li><a href="index.html">Accueil</a></li>
+                <li><a href="studio.html">Le studio</a></li>
+                <li><a href="jeu.html">Starlight Café</a></li>
+                <li><a href="devlog.html" aria-current="page">Devlogs</a></li>
+                <li><a href="contact.html">Contact</a></li>
+            </ul>
+        </nav>
+    </div>
+</header>
+
+<main id="contenu">
+    <section class="hero">
+        <div class="conteneur">
+            <div class="fenetre fenetre--compacte">
+                <div class="fenetre-vitre">
+                    <div class="fenetre-contenu">
+                        <span class="badge badge--cyan">Journal de développement · Flexarion</span>
+                        <h1>Les devlogs de Starlight Café</h1>
+                        <p class="chapeau">Bienvenue sur la page qui tient les fans au courant de l’avancement de <a href="jeu.html">Starlight Café</a>, notre jeu absolument incroyable. Ici, tous les logs, signés parfois par l’équipe de communication, parfois directement par les développeurs.</p>
+                    </div>
+                    <div class="planete-deco" aria-hidden="true"></div>
+                    <div class="lune-deco" aria-hidden="true"></div>
+                </div>
+                <div class="fenetre-rebord">
+                    <div class="tasse" aria-hidden="true"></div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="bloc">
+        <div class="conteneur deux-colonnes">
+            <article class="panneau-comptoir carte-menu ombre-corail">
+                <span class="etiquette-bois">Mode d’emploi</span>
+                <h2 class="titre-etoile">Comment lire ces logs ?</h2>
+                <p>Chaque ticket correspond à une mise à jour de Starlight Café, de la plus récente à la plus ancienne. Vous y verrez ce qui marche, ce qui ne plante plus et ce qui nous fait encore transpirer au fond du café.</p>
+                <p>Les textes sont écrits par les membres de <a href="studio.html">l’équipe de Flexarion</a>, avec plus ou moins de sérieux selon l’heure et le niveau de caféine. Une remarque, un bug, une plainte ? Passez par <a href="contact.html">la page Contact</a> ou écrivez-nous sur <a href="https://www.instagram.com/flexarionstudio/" target="_blank" rel="noopener noreferrer">Instagram</a>.</p>
+            </article>
+
+            <aside class="panneau-holo" aria-labelledby="sommaire-titre">
+                <div class="holo-entete">SOMMAIRE · NOVEMBRE 2026</div>
+                <h2 id="sommaire-titre">Tous les logs</h2>
+                <ol class="chronologie">
+                    <li class="chronologie-etape">
+                        <h3><a href="#log-histoire-2">Le premier chapitre est en ligne</a></h3>
+                        <p>30 novembre · 16h35</p>
+                    </li>
+                    <li class="chronologie-etape">
+                        <h3><a href="#log-histoire">Le design du premier personnage</a></h3>
+                        <p>30 novembre · 10h59</p>
+                    </li>
+                    <li class="chronologie-etape">
+                        <h3><a href="#log-contact">Le lien de contact n’appelle plus le 15</a></h3>
+                        <p>29 novembre · 8h43</p>
+                    </li>
+                    <li class="chronologie-etape">
+                        <h3><a href="#log-menu-3">Le bouton HELP ne fait plus peur</a></h3>
+                        <p>20 novembre · 19h46</p>
+                    </li>
+                    <li class="chronologie-etape">
+                        <h3><a href="#log-menu-2">Easter egg : le bouton HELP</a></h3>
+                        <p>20 novembre · 12h53</p>
+                    </li>
+                    <li class="chronologie-etape">
+                        <h3><a href="#log-parametres">Les paramètres arrivent</a></h3>
+                        <p>20 novembre · 9h08</p>
+                    </li>
+                    <li class="chronologie-etape">
+                        <h3><a href="#log-menu">Le jeu ne fait plus bluescreen</a></h3>
+                        <p>16 novembre · 10h52</p>
+                    </li>
+                </ol>
+            </aside>
+        </div>
+    </section>
+
+    <div class="planche" aria-hidden="true"></div>
+
+    <section class="bloc">
+        <div class="conteneur--etroit">
+            <h2 class="titre-etoile">Les logs, du plus récent au plus ancien</h2>
+
+            <div class="grille">
+
+                <article class="panneau-comptoir carte-menu ombre-jaune" id="log-histoire-2">
+                    <div class="ticket-entete">
+                        <span>LOG #07 · HISTOIRE</span>
+                        <time datetime="2026-11-30T16:35">30 novembre 2026 · 16h35</time>
+                    </div>
+                    <h3>Le premier chapitre est en ligne</h3>
+                    <p>Chères petites étoiles,</p>
+                    <p>Nous étions impatients de vous annoncer la mise en ligne du premier chapitre ! Vous pouvez déjà cliquer sur l’écran pour faire défiler les dialogues. Le chapitre d’introduction vous donne une idée du gameplay et vous présente les contrôles qui seront ajoutés au fil des mises à jour.</p>
+                    <p>Vous allez enfin rencontrer Glob, la figure de mentor qui vous guidera tout au long de l’histoire. Glob est votre patron : pensez à vous montrer chaleureux et respectueux avec lui. Après tout, Glob ne veut que votre bien !</p>
+                    <p>J’ai l’honneur d’avoir inspiré le personnage de Glob, vous pouvez donc vous attendre à un personnage profond, attachant, sympathique, plein de surprises et au design des plus sophistiqués. Nous avons déjà lancé la production de peluches, de T-shirts, de sacs et d’autres goodies à son effigie. Glob sera définitivement le personnage préféré de nombreux fans !</p>
+                    <p class="signature">Passez une journée stélaire et pleine de magie !<br>
+                    — <a href="https://www.imdb.com/fr-ca/title/tt1645170/" target="_blank" rel="noopener noreferrer">CEO</a></p>
+                </article>
+
+                <article class="panneau-comptoir carte-menu ombre-corail" id="log-histoire">
+                    <div class="ticket-entete">
+                        <span>LOG #06 · HISTOIRE</span>
+                        <time datetime="2026-11-30T10:59">30 novembre 2026 · 10h59</time>
+                    </div>
+                    <h3>Le design du premier personnage est publié</h3>
+                    <p>Salut les étoiles,</p>
+                    <p>Le design du premier personnage est publié, et j’attends le retour de l’équipe de dév pour que vous puissiez le découvrir. J’aime particulièrement ce design : c’est celui qui a inspiré le jeu en premier lieu.</p>
+                    <p>N’hésitez pas à nous faire vos retours via <a href="contact.html">le formulaire de contact</a> ou les réseaux, par exemple sur <a href="https://www.instagram.com/flexarionstudio/" target="_blank" rel="noopener noreferrer">notre Instagram</a>.</p>
+                    <p class="signature">— Mélissa, graphiste</p>
+                </article>
+
+                <article class="panneau-comptoir carte-menu ombre-violet" id="log-contact">
+                    <div class="ticket-entete">
+                        <span>LOG #05 · CONTACT</span>
+                        <time datetime="2026-11-29T08:43">29 novembre 2026 · 8h43</time>
+                    </div>
+                    <h3>Le lien de contact n’appelle plus le 15</h3>
+                    <p>Chères petites étoiles,</p>
+                    <p>Vous nous avez signalé que notre lien de contact redirigeait vers le numéro d’urgence 15, celui du <a href="https://fr.wikipedia.org/wiki/Service_d%27aide_m%C3%A9dicale_urgente" target="_blank" rel="noopener noreferrer">SAMU</a>. C’est réglé, et nous vous remercions pour votre vigilance et votre confiance durant cette phase de développement. Le contact du menu principal est maintenant opérationnel !</p>
+                    <p>N’hésitez pas à nous envoyer des petits e-mails pour nous dire à quel point vous êtes impatients de payer pour notre jeu. Nous augmenterons le prix en fonction du nombre d’e-mails reçus : pour le bien-être de nos salariés, envoyez-en beaucoup. Sinon, ils n’auront pas assez d’argent pour s’acheter des cadeaux de Noël ! Tout se passe sur <a href="contact.html">la page Contact</a>.</p>
+                    <p class="signature">Passez une journée stélaire et pleine de magie !<br>
+                    — <a href="https://www.imdb.com/fr-ca/title/tt1645170/" target="_blank" rel="noopener noreferrer">CEO</a>, avec un salaire de 8 500 €/semaine.</p>
+                </article>
+
+                <article class="panneau-comptoir carte-menu ombre-jaune" id="log-menu-3">
+                    <div class="ticket-entete">
+                        <span>LOG #04 · MENU PRINCIPAL</span>
+                        <time datetime="2026-11-20T19:46">20 novembre 2026 · 19h46</time>
+                    </div>
+                    <h3>Le bouton HELP ne fait plus peur à personne</h3>
+                    <p>Mes chères étoiles,</p>
+                    <p>Suite à vos retours, notre équipe de développement a corrigé l’erreur liée à l’affichage d’un message de détresse quand le bouton HELP était cliqué. Aucune crainte : le bouton HELP n’est, à nouveau, plus fonctionnel.</p>
+                    <p class="signature">Passez une journée stélaire et pleine de magie !<br>
+                    — <a href="https://www.allocine.fr/film/fichefilm_gen_cfilm=145083.html" target="_blank" rel="noopener noreferrer">CEO</a></p>
+                </article>
+
+                <article class="panneau-comptoir carte-menu ombre-corail" id="log-menu-2">
+                    <div class="ticket-entete">
+                        <span>LOG #03 · MENU PRINCIPAL</span>
+                        <time datetime="2026-11-20T12:53">20 novembre 2026 · 12h53</time>
+                    </div>
+                    <h3>Easter egg : le bouton HELP</h3>
+                    <p>Easter egg ! Cliquer sur le bouton <a href="https://code.travail.gouv.fr/droit-du-travail" target="_blank" rel="noopener noreferrer">HELP</a> est maintenant fonctionnel.</p>
+                    <p>Essayez-le ! Maintenant ! S’il vous plaît !</p>
+                    <p class="signature">— L’équipe de dév</p>
+                </article>
+
+                <article class="panneau-comptoir carte-menu ombre-violet" id="log-parametres">
+                    <div class="ticket-entete">
+                        <span>LOG #02 · PARAMÈTRES</span>
+                        <time datetime="2026-11-20T09:08">20 novembre 2026 · 9h08</time>
+                    </div>
+                    <h3>Les paramètres arrivent : sauvez vos oreilles</h3>
+                    <p>Chères étoiles,</p>
+                    <p>Nous vous avons écoutés : beaucoup d’entre vous nous ont dit que se délecter de notre tout nouveau menu était impossible à cause du niveau sonore. Nous sommes ravis de vous annoncer l’arrivée des paramètres ! Vous pouvez maintenant lancer le jeu et régler le volume afin de préserver votre ouïe.</p>
+                    <p>À Flexarion, nous cherchons toujours à vous offrir une expérience plus mémorable. Merci pour vos retours, qui sont notre plus grande source de motivation. L’équipe audio vient aussi de terminer une toute nouvelle bande son : vous pourrez l’écouter en restant exactement 4h42m05s sur le menu avant de cliquer sur Paramètres.</p>
+                    <p class="signature">Comme d’habitude, nous vous souhaitons une journée stélaire et pleine de magie.<br>
+                    — <a href="https://fr.wikipedia.org/wiki/Dictature" target="_blank" rel="noopener noreferrer">CEO</a></p>
+                </article>
+
+                <article class="panneau-comptoir carte-menu ombre-jaune" id="log-menu">
+                    <div class="ticket-entete">
+                        <span>LOG #01 · MENU PRINCIPAL</span>
+                        <time datetime="2026-11-16T10:52">16 novembre 2026 · 10h52</time>
+                    </div>
+                    <h3>Le jeu ne fait plus bluescreen</h3>
+                    <p>Salut salut petites étoiles,</p>
+                    <p>Voici la toute première mise à jour de <a href="jeu.html">Starlight Café</a> ! Nous étions impatients de vous annoncer que vous pouvez enfin lancer le jeu et accéder au menu principal. Le lancement ne provoquera plus de <a href="https://fr.wikipedia.org/wiki/%C3%89cran_bleu_de_la_mort" target="_blank" rel="noopener noreferrer">bluescreen</a>, et vous pourrez admirer notre magnifique arrière-plan de menu. Vous pouvez même survoler les différentes options et les voir s’illuminer, parce qu’à Flexarion, on s’applique à illuminer vos journées et à mettre des paillettes dans vos vies.</p>
+                    <p>Notre petit studio, installé à l’<a href="https://iut.univ-amu.fr/fr" target="_blank" rel="noopener noreferrer">IUT d’Aix</a>, fait de son mieux ! Notre graphiste travaille sans relâche pour vous offrir une qualité graphique inégalée, et notre équipe de développeurs enchaîne les nuits blanches pour que vous puissiez en profiter au plus vite. Sans exagération, ils n’ont pas le droit de quitter les bureaux tant qu’ils n’ont pas terminé une nouvelle fonctionnalité. Est-ce que cela respecte le droit du travail ? Ha ha !</p>
+                    <p>Si vous représentez un syndicat, merci de contacter notre juriste pour de plus amples <a href="https://www.legifrance.gouv.fr/codes/texte_lc/LEGITEXT000006072050/" target="_blank" rel="noopener noreferrer">informations</a>.</p>
+                    <p class="signature">Sur ce, nous vous souhaitons une journée stélaire et pleine de <a href="https://fr.wikipedia.org/wiki/Magie_(surnaturel)" target="_blank" rel="noopener noreferrer">magie</a> !<br>
+                    — <a href="https://www.imdb.com/fr-ca/title/tt1645170/" target="_blank" rel="noopener noreferrer">CEO</a></p>
+                </article>
+
+            </div>
+
+            <aside class="barista" data-barista data-repliques='["Le bouton HELP ? Essaie-le. Non, je ne te dirai pas ce qui se passe.","Glob est mon patron aussi. Il est très profond, paraît-il.","Un retour sur le jeu ? Le formulaire de contact t’attend, et il n’appelle plus le 15."]'>
+                <button class="barista-avatar" type="button" aria-label="Cliquer pour faire parler le barista alien de Flexarion"></button>
+                <p class="bulle" data-bulle>Tu as tout lu ? Parfait. Va jeter un œil au <a href="jeu.html#boissons">carnet de recettes de Starlight Café</a> ou écris-nous via <a href="contact.html">la page Contact</a>. (Clique sur ma tête si tu veux papoter !)</p>
+            </aside>
+        </div>
+    </section>
+</main>
+
+<footer class="site-footer">
+    <div class="conteneur footer-grille">
+        <div>
+            <div class="footer-logo">
+                <img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAyNTYgNTQiIHdpZHRoPSIyNTYiIGhlaWdodD0iNTQiPjx0ZXh0IHg9IjAiIHk9IjQwIiBmb250LWZhbWlseT0iVHJlYnVjaGV0IE1TLEFyaWFsLHNhbnMtc2VyaWYiIGZvbnQtd2VpZ2h0PSI3MDAiIGZvbnQtc2l6ZT0iMzgiIGZpbGw9IiNGNkYyRkYiPkZMRVhBUklPTjwvdGV4dD48L3N2Zz4=" alt="Logo du studio indépendant Flexarion" width="218" height="46" loading="lazy">
+            </div>
+            <p><strong>Flexarion</strong> — Studio indépendant de jeux vidéo Cozy Sci-Fi basé à Aix-en-Provence. Du café chaud, des étoiles exigeantes et des jeux de gestion faits main.</p>
+            <p>Conçu et développé par l’équipe : <strong>Mélissa, Anna, Tommy, Kalvin et Ombeline</strong>.</p>
+        </div>
+
+        <div>
+            <h2 class="footer-titre">Explorer le café</h2>
+            <ul class="footer-liste">
+                <li><a href="index.html">Accueil Flexarion</a></li>
+                <li><a href="studio.html">Le studio à Aix-en-Provence</a></li>
+                <li><a href="jeu.html">Starlight Café (jeu phare)</a></li>
+                <li><a href="devlog.html">Journal de devlogs</a></li>
+                <li><a href="contact.html">Contact &amp; Kit presse</a></li>
+            </ul>
+        </div>
+
+        <div>
+            <h2 class="footer-titre">Nous retrouver</h2>
+            <ul class="footer-liste">
+                <li><a href="https://www.instagram.com/flexarionstudio/" target="_blank" rel="noopener noreferrer">Instagram (@flexarionstudio)</a></li>
+                <li><a href="https://flexarionstudio.itch.io" target="_blank" rel="noopener noreferrer">Itch.io (flexarionstudio.itch.io)</a></li>
+                <li><a href="mailto:flexarionstudio@gmail.com">flexarionstudio@gmail.com</a></li>
+                <li>Aix-en-Provence, Provence-Alpes-Côte d’Azur</li>
+            </ul>
+        </div>
+    </div>
+
+    <div class="conteneur footer-bas">
+        <p>© <span data-annee>2026</span> Flexarion Studio — Aix-en-Provence · Équipe : Mélissa, Anna, Tommy, Kalvin et Ombeline.</p>
+    </div>
+</footer>
 </body>
 </html>
