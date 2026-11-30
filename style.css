@@ -1,0 +1,1453 @@
+/* ==========================================================================
+   1. JETONS DE DESIGN
+   ========================================================================== */
+:root {
+    /* Ciel */
+    --nuit: #1B1633;
+    --nuit-2: #2A1F4D;
+    --encre: #161026;
+
+    /* Comptoir */
+    --creme: #FFF6E8;
+    --cacao: #3E272B;
+    --texte-creme: #2B1E1A;
+
+    /* Hologramme */
+    --holo: #13233A;
+    --texte-clair: #F6F2FF;
+
+    /* Accents de l'univers */
+    --menthe: #8FF0B8;
+    --cyan: #4CE0D2;
+    --jaune: #FFD166;
+    --corail: #FF9B7B;
+    --violet: #B388EB;
+
+    /* Variantes à fort contraste pour les fonds crème */
+    --cyan-encre: #0A6A63;
+    --brique: #8A3F2B;
+    --alerte: #A32D1D;
+
+    /* Typographies */
+    --police-titre: "Fredoka", "Baloo 2", "Trebuchet MS", system-ui, sans-serif;
+    --police-ui: "Space Grotesk", "Trebuchet MS", system-ui, sans-serif;
+    --police-texte: "Nunito", "Segoe UI", system-ui, sans-serif;
+
+    /* Formes */
+    --bord: 3px solid var(--encre);
+    --rayon: 20px;
+    --pad-panneau: clamp(1.25rem, 3vw, 2.25rem);
+    --etoile: polygon(50% 0, 61% 35%, 98% 35%, 68% 57%, 79% 91%, 50% 70%, 21% 91%, 32% 57%, 2% 35%, 39% 35%);
+
+    /* Contexte par défaut : texte clair sur le ciel de nuit.
+       Chaque surface (crème, holo, pied de page) redéfinit ces variables. */
+    --texte: var(--texte-clair);
+    --titre: var(--texte-clair);
+    --lien: var(--menthe);
+    --puce: var(--jaune);
+}
+
+
+/* ==========================================================================
+   2. BASE & TYPOGRAPHIE
+   ========================================================================== */
+*, *::before, *::after { box-sizing: border-box; }
+
+[hidden] { display: none !important; }
+
+/* Le ciel est porté par <html> pour que les étoiles (pseudo-éléments de body,
+   fixes, z-index -1) restent visibles au-dessus du dégradé. */
+html {
+    background-color: var(--nuit);
+    background-image:
+            radial-gradient(60rem 40rem at 88% -6%, rgba(179, 136, 235, .30), transparent 62%),
+            radial-gradient(50rem 38rem at 4% 38%, rgba(76, 224, 210, .13), transparent 64%),
+            radial-gradient(46rem 32rem at 96% 78%, rgba(255, 155, 123, .11), transparent 62%),
+            linear-gradient(180deg, var(--nuit) 0%, var(--nuit-2) 100%);
+    background-attachment: fixed;
+    scroll-behavior: smooth;
+    scroll-padding-top: 7rem;
+    -webkit-text-size-adjust: 100%;
+}
+
+body {
+    margin: 0;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    font-family: var(--police-texte);
+    font-size: clamp(1.02rem, .98rem + .25vw, 1.14rem);
+    line-height: 1.7;
+    color: var(--texte);
+    overflow-wrap: break-word;
+}
+
+main { flex: 1; overflow-x: clip; }
+
+/* Étoiles en CSS pur : deux calques de tuiles, le second scintille doucement. */
+body::before,
+body::after {
+    content: "";
+    position: fixed;
+    inset: 0;
+    z-index: -1;
+    pointer-events: none;
+}
+
+body::before {
+    background-image:
+            radial-gradient(circle 1.4px at 23px 41px, rgba(246, 242, 255, .95) 0 70%, transparent 100%),
+            radial-gradient(circle 1px at 97px 133px, rgba(246, 242, 255, .75) 0 70%, transparent 100%),
+            radial-gradient(circle 1.7px at 171px 19px, rgba(246, 242, 255, .9) 0 70%, transparent 100%),
+            radial-gradient(circle 1.2px at 211px 177px, rgba(179, 136, 235, .95) 0 70%, transparent 100%),
+            radial-gradient(circle 1px at 61px 209px, rgba(246, 242, 255, .65) 0 70%, transparent 100%);
+    background-size: 251px 233px;
+}
+
+body::after {
+    background-image:
+            radial-gradient(circle 1.6px at 41px 83px, rgba(255, 209, 102, .95) 0 70%, transparent 100%),
+            radial-gradient(circle 1.2px at 143px 211px, rgba(246, 242, 255, .9) 0 70%, transparent 100%),
+            radial-gradient(circle 1.8px at 263px 47px, rgba(76, 224, 210, .9) 0 70%, transparent 100%),
+            radial-gradient(circle 1.2px at 311px 251px, rgba(246, 242, 255, .85) 0 70%, transparent 100%),
+            radial-gradient(circle 1.4px at 197px 131px, rgba(255, 155, 123, .85) 0 70%, transparent 100%);
+    background-size: 337px 293px;
+    animation: scintille 6s ease-in-out infinite alternate;
+}
+
+@keyframes scintille {
+    from { opacity: .22; }
+    to   { opacity: 1; }
+}
+
+img, svg, video { display: block; max-width: 100%; height: auto; }
+
+button, input, select, textarea { font: inherit; }
+
+h1, h2, h3, h4 {
+    margin: 0 0 .6em;
+    font-family: var(--police-titre);
+    font-weight: 600;
+    line-height: 1.15;
+    color: var(--titre);
+    text-wrap: balance;
+}
+
+h1 { font-size: clamp(2.3rem, 6vw, 4.3rem); font-weight: 700; }
+h2 { font-size: clamp(1.7rem, 3.6vw, 2.6rem); }
+h3 { font-size: clamp(1.25rem, 2.4vw, 1.6rem); }
+h4 { font-size: 1.15rem; }
+
+p { margin: 0 0 1.1em; }
+p:last-child { margin-bottom: 0; }
+
+strong { font-weight: 800; }
+
+mark {
+    padding: 0 .25em;
+    border-radius: 4px;
+    background: var(--jaune);
+    color: var(--encre);
+}
+
+code {
+    padding: .1em .45em;
+    border-radius: 6px;
+    background: rgba(76, 224, 210, .16);
+    font-family: var(--police-ui);
+    font-size: .92em;
+}
+
+/* Liens dans le contenu : couleur selon la surface (variable --lien). */
+:where(main, .site-footer) a:not(.btn) {
+    color: var(--lien);
+    text-decoration: underline;
+    text-decoration-thickness: 2px;
+    text-underline-offset: .2em;
+}
+
+:where(main, .site-footer) a:not(.btn):hover {
+    background: var(--jaune);
+    color: var(--encre);
+    border-radius: 3px;
+    box-shadow: 0 0 0 3px var(--jaune);
+    text-decoration-color: transparent;
+}
+
+/* Les liens externes portent un petit repère (le texte pour lecteurs d'écran est ajouté par script.js). */
+main a[target="_blank"]:not(.btn)::after {
+    content: "\2197\FE0E";
+    margin-left: .15em;
+    font-size: .72em;
+    vertical-align: .25em;
+    text-decoration: none;
+    display: inline-block;
+}
+
+/* Étoile décorative devant un titre de section */
+.titre-etoile::before {
+    content: "";
+    display: inline-block;
+    width: .62em;
+    height: .62em;
+    margin-right: .45em;
+    background: var(--jaune);
+    clip-path: var(--etoile);
+    vertical-align: .08em;
+}
+
+.chapeau { font-size: 1.2em; font-weight: 600; line-height: 1.6; }
+
+/* Listes à puces en étoiles */
+.liste-etoiles {
+    display: grid;
+    gap: .55rem;
+    margin: 0 0 1.1em;
+    padding: 0;
+    list-style: none;
+}
+
+.liste-etoiles li { position: relative; padding-left: 1.9rem; }
+
+.liste-etoiles li::before {
+    content: "";
+    position: absolute;
+    left: 0;
+    top: .38em;
+    width: 1.1rem;
+    height: 1.1rem;
+    background: var(--puce);
+    clip-path: var(--etoile);
+}
+
+blockquote {
+    margin: 1.6rem 0;
+    padding: 1rem 1.3rem;
+    border-left: 6px solid var(--corail);
+    border-radius: 0 14px 14px 0;
+    background: rgba(255, 155, 123, .15);
+    font-style: italic;
+}
+
+blockquote p { margin: 0; }
+blockquote cite { display: block; margin-top: .5rem; font: 700 .92rem var(--police-ui); font-style: normal; }
+
+/* Encart : s'adapte à la surface grâce à currentColor */
+.encart {
+    margin: 1.6rem 0;
+    padding: 1.1rem 1.3rem;
+    border: 2px dashed color-mix(in srgb, currentColor 45%, transparent);
+    border-radius: 14px;
+}
+
+.encart > :first-child { margin-top: 0; }
+
+
+/* ==========================================================================
+   3. ACCESSIBILITÉ
+   ========================================================================== */
+.sr-only {
+    position: absolute !important;
+    width: 1px;
+    height: 1px;
+    margin: -1px;
+    padding: 0;
+    overflow: hidden;
+    clip: rect(0 0 0 0);
+    white-space: nowrap;
+    border: 0;
+}
+
+:focus-visible {
+    outline: 3px solid var(--jaune);
+    outline-offset: 3px;
+    border-radius: 4px;
+}
+
+/* Sur crème, le jaune manque de contraste : on passe au vert profond. */
+.panneau-comptoir :focus-visible,
+.bulle :focus-visible { outline-color: var(--cyan-encre); }
+
+.lien-evitement {
+    position: absolute;
+    top: .6rem;
+    left: .6rem;
+    z-index: 100;
+    padding: .7rem 1.1rem;
+    border: var(--bord);
+    border-radius: 12px;
+    background: var(--jaune);
+    color: var(--encre);
+    font: 700 1rem var(--police-ui);
+    transform: translateY(-200%);
+}
+
+.lien-evitement:focus { transform: none; }
+
+
+/* ==========================================================================
+   4. EN-TÊTE & ENSEIGNE NÉON
+   ========================================================================== */
+.site-header {
+    position: sticky;
+    top: 0;
+    z-index: 50;
+    border-bottom: 3px solid var(--encre);
+    background: rgba(22, 16, 38, .93);
+    box-shadow: 0 3px 0 rgba(76, 224, 210, .32);
+    backdrop-filter: blur(8px);
+}
+
+/* Guirlande lumineuse accrochée sous l'en-tête */
+.site-header::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    right: 0;
+    top: calc(100% + 3px);
+    height: 16px;
+    pointer-events: none;
+    background:
+            radial-gradient(circle 4px at 10px 10px, var(--jaune) 0 60%, transparent 100%) 0 0 / 68px 16px repeat-x,
+            radial-gradient(circle 4px at 10px 10px, var(--corail) 0 60%, transparent 100%) 17px 0 / 68px 16px repeat-x,
+            radial-gradient(circle 4px at 10px 10px, var(--cyan) 0 60%, transparent 100%) 34px 0 / 68px 16px repeat-x,
+            radial-gradient(circle 4px at 10px 10px, var(--violet) 0 60%, transparent 100%) 51px 0 / 68px 16px repeat-x,
+            linear-gradient(rgba(246, 242, 255, .35), rgba(246, 242, 255, .35)) 0 4px / 100% 2px no-repeat;
+    filter: drop-shadow(0 0 4px rgba(255, 209, 102, .55));
+}
+
+.entete-interieur {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    width: min(100% - 2rem, 1240px);
+    margin-inline: auto;
+    padding-block: .65rem;
+}
+
+.logo-lien { display: block; line-height: 0; flex: none; }
+.logo-lien img { width: auto; height: clamp(40px, 5.2vw, 54px); }
+
+.nav-principale ul {
+    display: flex;
+    gap: .65rem;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+/* Chaque lien est un tube néon d'une couleur de l'univers */
+.nav-principale a {
+    --neon: var(--cyan);
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+    padding: .45rem 1.05rem;
+    border: 2px solid var(--neon);
+    border-radius: 999px;
+    background: rgba(22, 16, 38, .75);
+    color: var(--texte-clair);
+    font: 700 1rem var(--police-ui);
+    text-decoration: none;
+    text-shadow: 0 0 8px var(--neon);
+    box-shadow: 0 0 10px var(--neon), inset 0 0 8px rgba(255, 255, 255, .06);
+    box-shadow: 0 0 10px color-mix(in srgb, var(--neon) 70%, transparent), inset 0 0 8px rgba(255, 255, 255, .06);
+    transition: transform .15s ease, box-shadow .15s ease, background-color .15s ease;
+    animation: allumage 1.2s steps(1, end) backwards;
+    animation-delay: calc(var(--i, 0) * .22s);
+}
+
+.nav-principale li:nth-child(1) a { --neon: var(--cyan);   --i: 0; }
+.nav-principale li:nth-child(2) a { --neon: var(--corail); --i: 1; }
+.nav-principale li:nth-child(3) a { --neon: var(--jaune);  --i: 2; }
+.nav-principale li:nth-child(4) a { --neon: var(--violet); --i: 3; }
+.nav-principale li:nth-child(5) a { --neon: var(--menthe); --i: 4; }
+
+.nav-principale a:hover {
+    transform: translateY(-2px);
+    background: color-mix(in srgb, var(--neon) 18%, rgba(22, 16, 38, .85));
+    box-shadow: 0 0 18px var(--neon);
+    box-shadow: 0 0 18px var(--neon), 0 0 34px color-mix(in srgb, var(--neon) 45%, transparent);
+}
+
+/* Page courante : le tube est allumé à fond */
+.nav-principale a[aria-current="page"] {
+    background: var(--neon);
+    color: var(--encre);
+    text-shadow: none;
+    box-shadow: 0 0 16px var(--neon);
+    box-shadow: 0 0 16px var(--neon), 0 0 36px color-mix(in srgb, var(--neon) 50%, transparent);
+}
+
+/* L'enseigne s'allume au chargement : un scintillement, puis plus rien ne bouge. */
+@keyframes allumage {
+    0%   { opacity: .15; }
+    10%  { opacity: 1; }
+    16%  { opacity: .25; }
+    26%  { opacity: 1; }
+    32%  { opacity: .55; }
+    40%, 100% { opacity: 1; }
+}
+
+.nav-toggle {
+    display: none;
+    position: relative;
+    flex: none;
+    width: 48px;
+    height: 48px;
+    padding: 0;
+    border: 2px solid var(--cyan);
+    border-radius: 14px;
+    background: rgba(22, 16, 38, .75);
+    box-shadow: 0 0 10px rgba(76, 224, 210, .5);
+    cursor: pointer;
+}
+
+.nav-toggle-barre,
+.nav-toggle-barre::before,
+.nav-toggle-barre::after {
+    position: absolute;
+    width: 22px;
+    height: 3px;
+    border-radius: 3px;
+    background: var(--cyan);
+    transition: transform .2s ease, background-color .2s ease;
+}
+
+.nav-toggle-barre { top: 20px; left: 11px; }
+.nav-toggle-barre::before { content: ""; top: -7px; left: 0; }
+.nav-toggle-barre::after  { content: ""; top: 7px;  left: 0; }
+
+.nav-toggle[aria-expanded="true"] .nav-toggle-barre { background: transparent; }
+.nav-toggle[aria-expanded="true"] .nav-toggle-barre::before { transform: translateY(7px) rotate(45deg); }
+.nav-toggle[aria-expanded="true"] .nav-toggle-barre::after  { transform: translateY(-7px) rotate(-45deg); }
+
+
+/* ==========================================================================
+   5. MISE EN PAGE
+   ========================================================================== */
+.conteneur { width: min(100% - 2.4rem, 1120px); margin-inline: auto; }
+.conteneur--etroit { width: min(100% - 2.4rem, 820px); margin-inline: auto; }
+
+.bloc { padding-block: clamp(2.2rem, 5vw, 4rem); }
+
+.grille { display: grid; gap: 1.6rem; }
+.grille--2 { grid-template-columns: repeat(auto-fit, minmax(min(100%, 340px), 1fr)); }
+.grille--3 { grid-template-columns: repeat(auto-fit, minmax(min(100%, 260px), 1fr)); }
+
+.deux-colonnes {
+    display: grid;
+    grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr);
+    gap: clamp(1.5rem, 4vw, 3rem);
+    align-items: center;
+}
+
+.centre { text-align: center; }
+
+.actions { display: flex; flex-wrap: wrap; gap: 1rem; margin-top: 1.6rem; }
+
+.puces { display: flex; flex-wrap: wrap; gap: .5rem; margin: 1rem 0; padding: 0; list-style: none; }
+
+/* Planche de bois : séparateur de sections */
+.planche {
+    width: min(100% - 2.4rem, 1120px);
+    height: 22px;
+    margin: 0 auto;
+    border: var(--bord);
+    border-radius: 8px;
+    background:
+            linear-gradient(180deg, rgba(255, 246, 232, .14), transparent 45%, rgba(22, 16, 38, .3)),
+            repeating-linear-gradient(90deg, #4A2F33 0 140px, #3E272B 140px 280px);
+    box-shadow: 0 5px 0 rgba(76, 224, 210, .28);
+}
+
+/* Utilitaires de couleur d'ombre (héritée par les boutons et bulles du panneau) */
+.ombre-cyan   { --ombre-couleur: var(--cyan); }
+.ombre-encre  { --ombre-couleur: var(--encre); }
+.ombre-corail { --ombre-couleur: var(--corail); }
+.ombre-violet { --ombre-couleur: var(--violet); }
+.ombre-jaune  { --ombre-couleur: var(--jaune); }
+
+
+/* ==========================================================================
+   6. BOUTONS & BADGES
+   ========================================================================== */
+.btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: .5rem;
+    min-height: 48px;
+    padding: .8rem 1.4rem;
+    border: var(--bord);
+    border-radius: 14px;
+    background: var(--menthe);
+    color: var(--encre);
+    font: 700 1.05rem/1.1 var(--police-titre);
+    text-align: center;
+    text-decoration: none;
+    box-shadow: 5px 5px 0 var(--ombre-couleur, var(--cyan));
+    cursor: pointer;
+    transition: transform .12s ease, box-shadow .12s ease;
+}
+
+.btn:hover { transform: translate(-2px, -2px); box-shadow: 7px 7px 0 var(--ombre-couleur, var(--cyan)); }
+
+/* Le bouton s'enfonce quand on appuie */
+.btn:active { transform: translate(4px, 4px); box-shadow: 1px 1px 0 var(--ombre-couleur, var(--cyan)); }
+
+.btn--cyan   { background: var(--cyan); }
+.btn--corail { background: var(--corail); }
+.btn--jaune  { background: var(--jaune); }
+.btn--violet { background: var(--violet); }
+.btn--creme  { background: var(--creme); }
+.btn--mini   { min-height: 40px; padding: .5rem .95rem; font-size: .95rem; box-shadow: 3px 3px 0 var(--ombre-couleur, var(--cyan)); }
+
+.btn[disabled] { opacity: .6; cursor: progress; }
+
+.badge {
+    display: inline-flex;
+    align-items: center;
+    gap: .35rem;
+    padding: .38rem .75rem;
+    border: 2px solid var(--encre);
+    border-radius: 999px;
+    background: var(--jaune);
+    color: var(--encre);
+    font: 700 .85rem/1 var(--police-ui);
+    box-shadow: 2px 2px 0 var(--encre);
+}
+
+.badge--menthe  { background: var(--menthe); }
+.badge--cyan    { background: var(--cyan); }
+.badge--corail  { background: var(--corail); }
+.badge--violet  { background: var(--violet); }
+.badge--chaude  { background: var(--corail); }
+.badge--froide  { background: var(--cyan); }
+
+
+/* ==========================================================================
+   7. PANNEAUX : COMPTOIR (CRÈME ET BOIS) & HOLOGRAPHIQUE (CYAN)
+   ========================================================================== */
+.panneau-comptoir {
+    --texte: var(--texte-creme);
+    --titre: var(--cacao);
+    --lien: var(--cyan-encre);
+    --puce: var(--corail);
+    position: relative;
+    padding: var(--pad-panneau);
+    border: var(--bord);
+    border-radius: var(--rayon);
+    background: var(--creme);
+    color: var(--texte);
+    box-shadow: 5px 5px 0 var(--ombre-couleur, var(--cyan));
+}
+
+.panneau-comptoir > :first-child { margin-top: 0; }
+
+/* Carte de menu : liseré pointillé intérieur, comme un tableau de café */
+.carte-menu::before {
+    content: "";
+    position: absolute;
+    inset: 8px;
+    border: 2px dashed rgba(62, 39, 43, .32);
+    border-radius: 13px;
+    pointer-events: none;
+}
+
+.carte-menu { padding: calc(var(--pad-panneau) + 6px); }
+
+/* Petite pancarte en bois, à utiliser avec parcimonie */
+.etiquette-bois {
+    display: inline-block;
+    margin-bottom: 1rem;
+    padding: .5rem .9rem;
+    border: var(--bord);
+    border-radius: 10px;
+    background: var(--cacao);
+    color: var(--creme);
+    font: 700 .95rem/1 var(--police-ui);
+    box-shadow: 3px 3px 0 var(--encre);
+    transform: rotate(-1.5deg);
+}
+
+.panneau-holo {
+    --texte: var(--texte-clair);
+    --titre: var(--texte-clair);
+    --lien: var(--menthe);
+    --puce: var(--jaune);
+    --c: var(--cyan);
+    position: relative;
+    padding: var(--pad-panneau);
+    border: 2px solid var(--c);
+    border-radius: 14px;
+    background:
+            repeating-linear-gradient(0deg, rgba(76, 224, 210, .045) 0 2px, transparent 2px 5px),
+            linear-gradient(160deg, rgba(19, 35, 58, .94), rgba(14, 26, 46, .9));
+    color: var(--texte);
+    box-shadow: 0 0 22px rgba(76, 224, 210, .30), inset 0 0 28px rgba(76, 224, 210, .09);
+    backdrop-filter: blur(3px);
+}
+
+.panneau-holo > :first-child { margin-top: 0; }
+
+/* Coins stylisés : quatre équerres lumineuses */
+.panneau-holo::before {
+    content: "";
+    position: absolute;
+    inset: -7px;
+    pointer-events: none;
+    background:
+            linear-gradient(var(--c), var(--c)) 0 0 / 26px 4px no-repeat,
+            linear-gradient(var(--c), var(--c)) 0 0 / 4px 26px no-repeat,
+            linear-gradient(var(--c), var(--c)) 100% 0 / 26px 4px no-repeat,
+            linear-gradient(var(--c), var(--c)) 100% 0 / 4px 26px no-repeat,
+            linear-gradient(var(--c), var(--c)) 0 100% / 26px 4px no-repeat,
+            linear-gradient(var(--c), var(--c)) 0 100% / 4px 26px no-repeat,
+            linear-gradient(var(--c), var(--c)) 100% 100% / 26px 4px no-repeat,
+            linear-gradient(var(--c), var(--c)) 100% 100% / 4px 26px no-repeat;
+    filter: drop-shadow(0 0 5px var(--c));
+}
+
+.panneau-holo--violet { --c: var(--violet); box-shadow: 0 0 22px rgba(179, 136, 235, .32), inset 0 0 28px rgba(179, 136, 235, .09); }
+.panneau-holo--corail { --c: var(--corail); box-shadow: 0 0 22px rgba(255, 155, 123, .30), inset 0 0 28px rgba(255, 155, 123, .08); }
+
+/* Barre de titre d'un écran holographique */
+.holo-entete {
+    display: flex;
+    align-items: center;
+    gap: .6rem;
+    margin-bottom: 1rem;
+    padding-bottom: .75rem;
+    border-bottom: 1px dashed rgba(76, 224, 210, .45);
+    color: var(--c);
+    font: 700 1rem var(--police-ui);
+}
+
+.holo-entete::before {
+    content: "";
+    width: .7rem;
+    height: .7rem;
+    border-radius: 50%;
+    background: var(--menthe);
+    box-shadow: 0 0 10px var(--menthe);
+}
+
+
+/* ==========================================================================
+   8. HERO « FENÊTRE SUR L'ESPACE »
+   Les étoiles du body sont fixes : elles défilent derrière la vitre, comme dehors.
+   ========================================================================== */
+.hero { padding-block: clamp(2.6rem, 5vw, 4.2rem) clamp(1.4rem, 3vw, 2.4rem); }
+
+.fenetre {
+    position: relative;
+    padding: 14px 14px 0;
+    border: var(--bord);
+    border-bottom: 0;
+    border-radius: 26px 26px 0 0;
+    background: linear-gradient(180deg, #4A2F33, #3E272B);
+    box-shadow: 8px 0 0 var(--encre), 0 0 70px rgba(179, 136, 235, .26);
+}
+
+.fenetre-vitre {
+    position: relative;
+    isolation: isolate;
+    display: grid;
+    grid-template-columns: minmax(0, 1.7fr) minmax(0, 1fr);
+    align-items: center;
+    min-height: clamp(380px, 46vw, 520px);
+    overflow: hidden;
+    border: var(--bord);
+    border-radius: 14px 14px 0 0;
+    background:
+            linear-gradient(115deg, transparent 0 14%, rgba(255, 255, 255, .05) 14% 26%, transparent 26%),
+            radial-gradient(80% 60% at 85% 105%, rgba(255, 155, 123, .36), transparent 70%),
+            radial-gradient(60% 55% at 92% 0%, rgba(179, 136, 235, .5), transparent 70%),
+            linear-gradient(180deg, rgba(18, 14, 38, .62), rgba(75, 47, 122, .52));
+}
+
+/* Montants de la fenêtre : un vertical, un horizontal côté droit */
+.fenetre-vitre::before,
+.fenetre-vitre::after {
+    content: "";
+    position: absolute;
+    z-index: 2;
+    pointer-events: none;
+    background: linear-gradient(90deg, #4A2F33, #3E272B 50%, #33201F);
+    border: 3px solid var(--encre);
+}
+
+.fenetre-vitre::before { top: -3px; bottom: -3px; left: 63%; width: 14px; transform: translateX(-50%); border-block: 0; }
+.fenetre-vitre::after  { left: 63%; right: -3px; top: 50%; height: 14px; transform: translateY(-50%); border-inline: 0; background: linear-gradient(180deg, #4A2F33, #3E272B 50%, #33201F); }
+
+.fenetre-contenu { position: relative; z-index: 3; padding: clamp(1.6rem, 4vw, 3rem); }
+
+.fenetre-contenu h1 {
+    color: var(--creme);
+    text-shadow: 3px 3px 0 var(--encre), 6px 6px 0 var(--violet);
+}
+
+.fenetre--compacte .fenetre-vitre { min-height: clamp(280px, 32vw, 340px); }
+.fenetre--compacte .lune-deco { display: none; }
+
+/* Planète annelée : anneau derrière (z -1) et moitié avant devant (::after) */
+.planete-deco {
+    position: absolute;
+    top: 10%;
+    right: 10%;
+    width: clamp(90px, 11vw, 130px);
+    aspect-ratio: 1;
+    border-radius: 50%;
+    background:
+            radial-gradient(circle at 32% 28%, rgba(255, 255, 255, .45), transparent 34%),
+            linear-gradient(160deg, var(--violet), var(--corail));
+    border: 3px solid var(--encre);
+    box-shadow: 0 0 40px rgba(179, 136, 235, .55);
+}
+
+.planete-deco::before,
+.planete-deco::after {
+    content: "";
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: 220%;
+    height: 46%;
+    border: 8px solid var(--jaune);
+    border-radius: 50%;
+    box-shadow: 0 0 0 3px var(--encre);
+    transform: translate(-50%, -50%) rotate(-20deg);
+    pointer-events: none;
+}
+
+.planete-deco::before { z-index: -1; }
+.planete-deco::after { z-index: 1; clip-path: inset(50% 0 0 0); }
+
+.lune-deco {
+    position: absolute;
+    right: 14%;
+    bottom: 16%;
+    width: 48px;
+    aspect-ratio: 1;
+    border: 3px solid var(--encre);
+    border-radius: 50%;
+    background:
+            radial-gradient(circle 6px at 35% 40%, rgba(62, 39, 43, .16) 90%, transparent 100%),
+            radial-gradient(circle 4px at 64% 66%, rgba(62, 39, 43, .14) 90%, transparent 100%),
+            #FFF1D0;
+    box-shadow: 0 0 22px rgba(255, 241, 208, .6);
+}
+
+/* Rebord de fenêtre en bois, avec une tasse qui fume */
+.fenetre-rebord {
+    position: relative;
+    height: 30px;
+    margin: 0 -23px;
+    border: var(--bord);
+    border-radius: 0 0 12px 12px;
+    background: linear-gradient(180deg, #5A3A3F, #3E272B);
+    box-shadow: 6px 6px 0 var(--encre);
+}
+
+.tasse {
+    position: absolute;
+    bottom: calc(100% - 3px);
+    left: 12%;
+    width: 56px;
+    height: 44px;
+    border: var(--bord);
+    border-radius: 4px 4px 24px 24px;
+    background: linear-gradient(180deg, var(--creme) 0 70%, var(--corail) 70%);
+}
+
+.tasse::before {
+    content: "";
+    position: absolute;
+    top: 7px;
+    right: -20px;
+    width: 20px;
+    height: 22px;
+    border: var(--bord);
+    border-left: 0;
+    border-radius: 0 16px 16px 0;
+}
+
+.tasse::after {
+    content: "";
+    position: absolute;
+    top: -30px;
+    left: 11px;
+    width: 4px;
+    height: 18px;
+    border-radius: 4px;
+    background: rgba(246, 242, 255, .75);
+    box-shadow: 15px -6px 0 rgba(246, 242, 255, .75), 30px 0 0 rgba(246, 242, 255, .75);
+    animation: vapeur 3.4s ease-in-out infinite;
+}
+
+@keyframes vapeur {
+    0%, 100% { transform: translateY(0); opacity: .85; }
+    50%      { transform: translateY(-8px); opacity: .25; }
+}
+
+
+/* ==========================================================================
+   9. BARISTA ALIEN & BULLES DE DIALOGUE
+   Structure : <aside class="barista" data-barista>
+                 <button class="barista-avatar" type="button" aria-label="Faire parler le barista"></button>
+                 <p class="bulle" data-bulle>…</p>
+               </aside>
+   ========================================================================== */
+.barista {
+    display: flex;
+    align-items: flex-end;
+    gap: 1.6rem;
+    margin-top: 2rem;
+    isolation: isolate;
+}
+
+.barista-avatar {
+    position: relative;
+    flex: none;
+    width: 92px;
+    height: 92px;
+    margin: 34px 0 0 6px;
+    padding: 0;
+    border: var(--bord);
+    border-radius: 50%;
+    appearance: none;
+    cursor: pointer;
+    transform-origin: 50% 100%;
+    background:
+            radial-gradient(circle 1.7px at 33% 38%, #fff 90%, transparent 100%),
+            radial-gradient(circle 1.7px at 71% 38%, #fff 90%, transparent 100%),
+            radial-gradient(ellipse 5px 7px at 31% 44%, var(--encre) 88%, transparent 100%),
+            radial-gradient(ellipse 5px 7px at 69% 44%, var(--encre) 88%, transparent 100%),
+            radial-gradient(circle 6px at 17% 68%, rgba(255, 155, 123, .9) 85%, transparent 100%),
+            radial-gradient(circle 6px at 83% 68%, rgba(255, 155, 123, .9) 85%, transparent 100%),
+            var(--menthe);
+    box-shadow: 4px 4px 0 var(--ombre-couleur, var(--cyan));
+}
+
+/* Les deux antennes, derrière la tête (z-index -1 dans le contexte du .barista) */
+.barista-avatar::before {
+    content: "";
+    position: absolute;
+    z-index: -1;
+    top: -34px;
+    left: 8px;
+    right: 8px;
+    height: 54px;
+    background:
+            radial-gradient(circle at 50% 50%, var(--jaune) 0 4.5px, var(--encre) 5px 7px, transparent 7.5px) 0 0 / 14px 14px no-repeat,
+            radial-gradient(circle at 50% 50%, var(--jaune) 0 4.5px, var(--encre) 5px 7px, transparent 7.5px) 100% 0 / 14px 14px no-repeat,
+            linear-gradient(var(--encre), var(--encre)) 5.5px 12px / 3px 40px no-repeat,
+            linear-gradient(var(--encre), var(--encre)) calc(100% - 5.5px) 12px / 3px 40px no-repeat;
+}
+
+/* Le sourire */
+.barista-avatar::after {
+    content: "";
+    position: absolute;
+    left: 50%;
+    bottom: 20px;
+    width: 28px;
+    height: 14px;
+    border-bottom: 4px solid var(--encre);
+    border-radius: 0 0 30px 30px;
+    transform: translateX(-50%);
+}
+
+.barista-avatar:active { transform: translateY(3px); }
+
+.barista-secoue { animation: secouer .5s ease; }
+
+@keyframes secouer {
+    0%, 100% { transform: rotate(0); }
+    25%      { transform: rotate(-9deg); }
+    60%      { transform: rotate(7deg); }
+}
+
+.bulle {
+    --lien: var(--cyan-encre);
+    position: relative;
+    max-width: 36rem;
+    margin: 0 0 .6rem;
+    padding: 1rem 1.25rem;
+    border: var(--bord);
+    border-radius: 20px;
+    background: var(--creme);
+    color: var(--texte-creme);
+    font-weight: 700;
+    box-shadow: 4px 4px 0 var(--ombre-couleur, var(--cyan));
+}
+
+/* Queue de la bulle, pointée vers le barista */
+.bulle::before,
+.bulle::after {
+    content: "";
+    position: absolute;
+    width: 0;
+    height: 0;
+    border-style: solid;
+    border-color: transparent;
+}
+
+.bulle::before { left: -24px; bottom: 16px; border-width: 10px 14px 10px 10px; border-right-color: var(--encre); }
+.bulle::after  { left: -18px; bottom: 19px; border-width: 7px 11px 7px 7px; border-right-color: var(--creme); }
+
+
+/* ==========================================================================
+   10. ÉCRANS DE JEU (maquettes)
+   Le ratio se règle avec --ratio-ecran (16/9 par défaut).
+   ========================================================================== */
+.cadre-ecran {
+    position: relative;
+    margin: 0;
+    padding: 12px;
+    border: var(--bord);
+    border-radius: 22px;
+    background: var(--encre);
+    box-shadow: 6px 6px 0 var(--ombre-couleur, var(--cyan));
+}
+
+.cadre-ecran img {
+    width: 100%;
+    aspect-ratio: var(--ratio-ecran, 16 / 9);
+    border-radius: 12px;
+    object-fit: cover;
+    background: linear-gradient(160deg, var(--nuit-2), var(--holo));
+}
+
+/* Reflet de vitre */
+.cadre-ecran::after {
+    content: "";
+    position: absolute;
+    top: 12px;
+    left: 12px;
+    right: 12px;
+    aspect-ratio: var(--ratio-ecran, 16 / 9);
+    border-radius: 12px;
+    background: linear-gradient(115deg, rgba(255, 255, 255, .15) 0 18%, transparent 18.4%);
+    pointer-events: none;
+}
+
+.cadre-ecran figcaption {
+    padding: .8rem .35rem .15rem;
+    color: var(--texte-clair);
+    font: 500 .92rem/1.5 var(--police-ui);
+}
+
+/* Si l'image est absente, script.js ajoute .image-absente et un texte d'aide */
+.cadre-ecran.image-absente img { visibility: hidden; }
+
+.cadre-ecran.image-absente::before {
+    content: attr(data-placeholder);
+    position: absolute;
+    top: 12px;
+    left: 12px;
+    right: 12px;
+    aspect-ratio: var(--ratio-ecran, 16 / 9);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 1rem;
+    border: 2px dashed var(--cyan);
+    border-radius: 12px;
+    color: var(--menthe);
+    font: 700 1rem var(--police-ui);
+    text-align: center;
+}
+
+
+/* ==========================================================================
+   11. CARNET DE RECETTES (onglets accessibles, pilotés par script.js)
+   ========================================================================== */
+.carnet-onglets {
+    display: flex;
+    gap: .5rem;
+    margin: 0 0 1.2rem;
+    border-bottom: 2px solid rgba(76, 224, 210, .55);
+}
+
+.onglet {
+    margin-bottom: -2px;
+    padding: .7rem 1.3rem;
+    border: 2px solid var(--cyan);
+    border-bottom: 0;
+    border-radius: 12px 12px 0 0;
+    background: transparent;
+    color: var(--texte-clair);
+    font: 700 1.05rem var(--police-ui);
+    cursor: pointer;
+    transition: background-color .15s ease;
+}
+
+.onglet:hover { background: rgba(76, 224, 210, .16); }
+
+.onglet[aria-selected="true"] {
+    background: var(--cyan);
+    color: var(--encre);
+    box-shadow: 0 0 16px rgba(76, 224, 210, .6);
+}
+
+.carnet-actions { display: flex; flex-wrap: wrap; align-items: center; gap: .8rem 1.2rem; margin-top: 1.4rem; }
+.carnet-actions p { margin: 0; font-family: var(--police-ui); font-weight: 500; }
+
+.recettes-liste {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(min(100%, 250px), 1fr));
+    gap: 1rem;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+.recette {
+    position: relative;
+    padding: 1rem 1.1rem 1.1rem;
+    border: 2px solid rgba(76, 224, 210, .55);
+    border-radius: 14px;
+    background: rgba(76, 224, 210, .07);
+}
+
+/* Pastille de couleur de la recette (--teinte) */
+.recette::before {
+    content: "";
+    position: absolute;
+    top: 1rem;
+    right: 1rem;
+    width: 1.1rem;
+    height: 1.1rem;
+    border: 2px solid var(--encre);
+    border-radius: 50%;
+    background: var(--teinte, var(--cyan));
+    box-shadow: 0 0 10px var(--teinte, var(--cyan));
+    transition: background-color .3s ease, box-shadow .3s ease;
+}
+
+.recette h3 { margin: 0 1.8rem .45rem 0; font-size: 1.22rem; }
+.recette-meta { display: flex; flex-wrap: wrap; gap: .4rem; margin-bottom: .6rem; }
+.recette p { margin: 0 0 .6rem; font-size: .98rem; line-height: 1.55; }
+.recette .btn { margin-top: .3rem; }
+
+.recette-surlignee {
+    outline: 3px solid var(--jaune);
+    outline-offset: 3px;
+    box-shadow: 0 0 24px rgba(255, 209, 102, .5);
+    animation: clignote .9s ease 2;
+}
+
+@keyframes clignote {
+    50% { background: rgba(255, 209, 102, .22); }
+}
+
+
+/* ==========================================================================
+   12. ROADMAP, FAQ, TICKETS, ÉQUIPE, FICHES, ARTICLES
+   ========================================================================== */
+
+/* — Roadmap & chronologie : vraie suite d'étapes, donc ligne et repères — */
+.roadmap,
+.chronologie {
+    position: relative;
+    margin: 0;
+    padding: 0 0 0 2.6rem;
+    list-style: none;
+}
+
+.roadmap::before,
+.chronologie::before {
+    content: "";
+    position: absolute;
+    top: .5rem;
+    bottom: .5rem;
+    left: .8rem;
+    width: 3px;
+    background: repeating-linear-gradient(180deg, var(--cyan) 0 8px, transparent 8px 14px);
+}
+
+.roadmap-etape,
+.chronologie-etape { position: relative; padding-bottom: 1.5rem; }
+.roadmap-etape:last-child,
+.chronologie-etape:last-child { padding-bottom: 0; }
+
+.roadmap-etape::before,
+.chronologie-etape::before {
+    content: "";
+    position: absolute;
+    top: .3rem;
+    left: calc(-1.8rem + 1.5px);
+    width: 22px;
+    height: 22px;
+    border: 3px solid var(--cyan);
+    border-radius: 50%;
+    background: var(--nuit);
+    transform: translateX(-50%);
+}
+
+/* Le statut est toujours écrit en toutes lettres : la couleur n'est jamais seule */
+.roadmap-etape[data-statut="fait"]::before    { background: var(--menthe); border-color: var(--menthe); box-shadow: 0 0 12px var(--menthe); }
+.roadmap-etape[data-statut="encours"]::before { background: var(--jaune); border-color: var(--jaune); box-shadow: 0 0 14px var(--jaune); }
+.roadmap-etape[data-statut="avenir"]::before  { border-style: dashed; }
+.chronologie-etape::before { background: var(--corail); border-color: var(--corail); }
+
+.roadmap-etape h3,
+.chronologie-etape h3 { margin: 0 0 .3rem; font-size: 1.3rem; }
+
+.roadmap-etape p,
+.chronologie-etape p { margin: 0 0 .4rem; }
+
+.statut {
+    display: inline-block;
+    margin-bottom: .45rem;
+    padding: .25rem .7rem;
+    border: 2px solid currentColor;
+    border-radius: 999px;
+    font: 700 .85rem/1.2 var(--police-ui);
+}
+
+.roadmap-etape[data-statut="fait"] .statut    { color: var(--menthe); }
+.roadmap-etape[data-statut="encours"] .statut { color: var(--jaune); }
+.roadmap-etape[data-statut="avenir"] .statut  { color: var(--cyan); border-style: dashed; }
+
+/* Variante sur surface crème (chronologie du studio) */
+.panneau-comptoir .chronologie::before { background: repeating-linear-gradient(180deg, var(--cacao) 0 8px, transparent 8px 14px); }
+.panneau-comptoir .chronologie-etape::before { border-color: var(--encre); background: var(--jaune); }
+
+/* — FAQ : un menu qui se déplie — */
+.faq { display: grid; gap: .9rem; }
+
+.faq details {
+    --texte: var(--texte-creme);
+    --titre: var(--cacao);
+    --lien: var(--cyan-encre);
+    border: var(--bord);
+    border-radius: 16px;
+    background: var(--creme);
+    color: var(--texte);
+    box-shadow: 4px 4px 0 var(--ombre-couleur, var(--cyan));
+}
+
+.faq summary {
+    position: relative;
+    padding: 1rem 3.6rem 1rem 1.2rem;
+    color: var(--titre);
+    font: 600 1.15rem/1.3 var(--police-titre);
+    list-style: none;
+    cursor: pointer;
+}
+
+.faq summary::-webkit-details-marker { display: none; }
+
+.faq summary::after {
+    content: "+";
+    position: absolute;
+    top: 50%;
+    right: 1rem;
+    display: grid;
+    place-items: center;
+    width: 2rem;
+    height: 2rem;
+    border: 2px solid var(--encre);
+    border-radius: 50%;
+    background: var(--jaune);
+    color: var(--encre);
+    font: 700 1.3rem/1 var(--police-ui);
+    transform: translateY(-50%);
+}
+
+.faq details[open] summary::after { content: "\2013"; background: var(--menthe); }
+.faq-reponse { padding: 0 1.2rem 1.2rem; }
+
+/* — Tickets de commande : aperçus de devlogs — */
+.ticket-entete {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: .4rem .8rem;
+    margin-bottom: .9rem;
+    padding-bottom: .7rem;
+    border-bottom: 2px dashed rgba(62, 39, 43, .45);
+    color: var(--cacao);
+    font: 700 .9rem var(--police-ui);
+}
+
+.ticket:nth-child(odd)  { transform: rotate(-.7deg); }
+.ticket:nth-child(even) { transform: rotate(.6deg); }
+.ticket h3 { margin-bottom: .5rem; }
+
+/* — Équipe — */
+.equipe { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 210px), 1fr)); gap: 1.5rem; }
+
+.membre-badge {
+    display: grid;
+    place-items: center;
+    width: 64px;
+    height: 64px;
+    border: var(--bord);
+    border-radius: 50%;
+    background: var(--couleur, var(--menthe));
+    color: var(--encre);
+    font: 700 1.9rem/1 var(--police-titre);
+    box-shadow: 3px 3px 0 var(--encre);
+}
+
+.membre h3 { margin: .9rem 0 .1rem; }
+.membre-role { margin-bottom: .6rem; color: var(--brique); font: 700 .95rem var(--police-ui); }
+.membre p:last-child { font-size: .98rem; line-height: 1.6; }
+
+/* — Fiche technique (kit presse, infos jeu) — */
+.fiche {
+    display: grid;
+    grid-template-columns: minmax(120px, max-content) 1fr;
+    gap: .6rem 1.4rem;
+    margin: 0;
+}
+
+.fiche dt { color: var(--c, var(--cyan)); font: 700 1rem var(--police-ui); }
+.fiche dd { margin: 0; }
+
+/* — Kit presse : logo sur deux fonds, nuancier — */
+.logo-vitrine {
+    display: grid;
+    place-items: center;
+    padding: 1.6rem;
+    border: var(--bord);
+    border-radius: 16px;
+    background: var(--nuit);
+}
+
+.logo-vitrine--creme { background: var(--creme); }
+.logo-vitrine img { width: min(100%, 340px); }
+
+.nuancier { display: flex; flex-wrap: wrap; gap: .7rem 1.2rem; margin: 1rem 0 0; padding: 0; list-style: none; }
+.nuancier li { display: flex; align-items: center; gap: .55rem; font-family: var(--police-ui); font-weight: 500; }
+
+.pastille-couleur {
+    width: 1.7rem;
+    height: 1.7rem;
+    border: var(--bord);
+    border-radius: 50%;
+    background: var(--c);
+}
+
+/* — Articles de devlog — */
+.meta-article {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: .5rem .8rem;
+    margin-bottom: 1.2rem;
+    font: 500 .95rem var(--police-ui);
+}
+
+.article-corps { max-width: 70ch; }
+.article-corps h2 { margin-top: 1.9em; font-size: clamp(1.5rem, 3vw, 2rem); }
+.article-corps h3 { margin-top: 1.5em; }
+.article-corps > :first-child { margin-top: 0; }
+.article-corps figure { margin: 1.8rem 0; }
+.article-corps figcaption { margin-top: .5rem; font: 500 .92rem var(--police-ui); }
+
+.signature { margin-top: 1.8rem; font: 600 1.2rem var(--police-titre); }
+
+
+/* ==========================================================================
+   13. FORMULAIRE DE CONTACT
+   ========================================================================== */
+.formulaire { display: grid; gap: 1.15rem; }
+.champ { display: grid; gap: .4rem; }
+.champ label { color: var(--titre); font: 700 1rem var(--police-ui); }
+
+.champ input,
+.champ select,
+.champ textarea {
+    width: 100%;
+    padding: .75rem .9rem;
+    border: var(--bord);
+    border-radius: 12px;
+    background: #FFFDF8;
+    color: var(--texte-creme);
+    box-shadow: 3px 3px 0 var(--encre);
+}
+
+.champ textarea { min-height: 9rem; resize: vertical; }
+
+.champ input:focus-visible,
+.champ select:focus-visible,
+.champ textarea:focus-visible { outline: 3px solid var(--cyan-encre); outline-offset: 2px; }
+
+.champ [aria-invalid="true"] { border-color: var(--alerte); background: #FFF1EE; }
+
+.champ-aide { margin: 0; color: var(--brique); font: 500 .92rem var(--police-ui); }
+
+.champ-erreur {
+    display: flex;
+    align-items: flex-start;
+    gap: .5rem;
+    margin: 0;
+    color: var(--alerte);
+    font: 700 .95rem/1.4 var(--police-ui);
+}
+
+.champ-erreur::before {
+    content: "!";
+    flex: none;
+    display: grid;
+    place-items: center;
+    width: 1.3rem;
+    height: 1.3rem;
+    border-radius: 50%;
+    background: var(--alerte);
+    color: #fff;
+    font-size: .85rem;
+    line-height: 1;
+}
+
+.champ--case { display: flex; align-items: flex-start; gap: .7rem; }
+.champ--case input { flex: none; width: 1.5rem; height: 1.5rem; margin-top: .15rem; accent-color: var(--cyan-encre); box-shadow: none; }
+.champ--case label { font-family: var(--police-texte); font-weight: 600; }
+
+/* Piège à robots : hors écran, ignoré des humains */
+.piege { position: absolute; left: -9999px; width: 1px; height: 1px; overflow: hidden; }
+
+.confirmation {
+    padding: 1.3rem 1.5rem;
+    border: var(--bord);
+    border-radius: 16px;
+    background: var(--menthe);
+    color: var(--encre);
+    box-shadow: 5px 5px 0 var(--encre);
+}
+
+.confirmation h3 { color: var(--encre); }
+.confirmation :focus-visible { outline-color: var(--encre); }
+
+
+/* ==========================================================================
+   14. PIED DE PAGE
+   ========================================================================== */
+.site-footer {
+    --texte: var(--creme);
+    --titre: var(--creme);
+    --lien: var(--jaune);
+    position: relative;
+    margin-top: clamp(2.5rem, 6vw, 4.5rem);
+    padding-top: 12px;
+    border-top: var(--bord);
+    background: var(--cacao);
+    color: var(--texte);
+}
+
+/* Auvent rayé du café */
+.site-footer::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 12px;
+    border-bottom: var(--bord);
+    background: repeating-linear-gradient(90deg, var(--corail) 0 32px, var(--creme) 32px 64px);
+}
+
+.footer-grille {
+    display: grid;
+    grid-template-columns: 1.4fr 1fr 1fr;
+    gap: 2rem;
+    padding-block: 2.4rem 1.8rem;
+}
+
+.footer-logo img { width: auto; height: 46px; margin-bottom: 1rem; }
+.footer-titre { margin: 0 0 .7rem; color: var(--titre); font: 600 1.2rem var(--police-titre); }
+.footer-liste { margin: 0; padding: 0; list-style: none; display: grid; gap: .45rem; }
+.footer-grille p { font-size: .98rem; }
+
+.footer-bas {
+    padding-block: 1.1rem 1.4rem;
+    border-top: 2px dashed rgba(255, 246, 232, .3);
+    font-size: .92rem;
+}
+
+
+/* ==========================================================================
+   RESPONSIVE
+   ========================================================================== */
+@media (max-width: 900px) {
+    .entete-interieur { flex-wrap: wrap; }
+
+    /* Sans JavaScript : l'enseigne reste visible, sur une ligne qui passe à la ligne */
+    .nav-principale { flex-basis: 100%; }
+    .nav-principale ul { flex-wrap: wrap; justify-content: center; }
+
+    /* Avec JavaScript : bouton menu + enseigne déroulante */
+    .js .nav-toggle { display: block; }
+
+    .js .nav-principale {
+        position: absolute;
+        top: calc(100% + 20px);
+        left: 1rem;
+        right: 1rem;
+        flex-basis: auto;
+    }
+
+    .js .nav-principale:not(.est-ouverte) { display: none; }
+
+    .js .nav-principale ul {
+        flex-direction: column;
+        flex-wrap: nowrap;
+        padding: 1.1rem;
+        border: 2px solid var(--cyan);
+        border-radius: 22px;
+        background: var(--encre);
+        box-shadow: 0 0 26px rgba(76, 224, 210, .38);
+    }
+
+    .js .nav-principale a { justify-content: center; width: 100%; }
+
+    .footer-grille { grid-template-columns: 1fr 1fr; }
+    .footer-grille > :first-child { grid-column: 1 / -1; }
+}
+
+@media (max-width: 860px) {
+    .deux-colonnes { grid-template-columns: 1fr; }
+
+    /* Fenêtre : une seule colonne, plus de montants, planète en coin */
+    .fenetre-vitre { grid-template-columns: 1fr; min-height: 0; }
+    .fenetre-vitre::before,
+    .fenetre-vitre::after,
+    .lune-deco { display: none; }
+
+    .planete-deco { top: 18px; right: 46px; width: 64px; }
+    .fenetre-contenu { padding-top: 6.4rem; }
+    .fenetre--compacte .fenetre-vitre { min-height: 0; }
+}
+
+@media (max-width: 640px) {
+    .barista-avatar { width: 76px; height: 76px; margin-top: 30px; }
+    .barista { gap: 1.3rem; }
+    .fenetre { padding: 10px 10px 0; border-radius: 20px 20px 0 0; }
+    .fenetre-rebord { margin: 0 -19px; }
+    .tasse { left: 8%; }
+    .fenetre-contenu h1 { text-shadow: 2px 2px 0 var(--encre), 4px 4px 0 var(--violet); }
+    .onglet { flex: 1; padding-inline: .6rem; }
+    .fiche { grid-template-columns: 1fr; gap: .15rem; }
+    .fiche dd { margin-bottom: .8rem; }
+    .actions .btn { flex: 1 1 100%; }
+    .footer-grille { grid-template-columns: 1fr; }
+    .ticket:nth-child(odd),
+    .ticket:nth-child(even) { transform: none; }
+}
+
+/* Mouvement réduit : plus d'animation, le décor reste identique */
+@media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+
+    *, *::before, *::after {
+        animation-duration: .001ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: .001ms !important;
+    }
+}
