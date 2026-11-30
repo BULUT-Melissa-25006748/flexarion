@@ -1,20 +1,332 @@
 <!DOCTYPE html>
 <html lang="fr">
 <head>
-    <meta charset="UTF-8">
-    <title>Le jeu de science-fiction de Flexarion</title>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Starlight Café — Le jeu phare Cozy Sci-Fi de Flexarion</title>
+  <meta name="description" content="Découvrez Starlight Café de Flexarion : jeu payant de gestion de coffee shop spatial, clients aliens et étoiles exigeantes, et 10 recettes déjantées.">
+  <link rel="canonical" href="https://bulut-melissa-25006748.github.io/flexarion/jeu.html">
+  <meta name="theme-color" content="#1B1633">
+
+  <meta property="og:locale" content="fr_FR">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Flexarion">
+  <meta property="og:title" content="Starlight Café — Le jeu phare Cozy Sci-Fi de Flexarion">
+  <meta property="og:description" content="Découvrez Starlight Café de Flexarion : jeu payant de gestion de coffee shop spatial, clients aliens et étoiles exigeantes, et 10 recettes déjantées.">
+  <meta property="og:url" content="https://bulut-melissa-25006748.github.io/flexarion/jeu.html">
+  <meta property="og:image" content="https://bulut-melissa-25006748.github.io/flexarion/images/logo-flexarion.svg">
+
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Starlight Café — Le jeu phare Cozy Sci-Fi de Flexarion">
+  <meta name="twitter:description" content="Découvrez Starlight Café de Flexarion : jeu payant de gestion de coffee shop spatial, clients aliens et étoiles exigeantes, et 10 recettes déjantées.">
+
+  <link rel="icon" type="image/svg+xml" href="images/logo-flexarion.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600;700&family=Nunito:ital,wght@0,400;0,600;0,700;0,800;1,400&family=Space+Grotesk:wght@400;500;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+  <script src="script.js" defer></script>
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "VideoGame",
+  "name": "Starlight Café",
+  "description": "Jeu de gestion Cozy Sci-Fi payant développé par Flexarion à Aix-en-Provence. Incarnez un barista alien derrière le comptoir de votre coffee shop spatial et préparez boissons cosmiques et sucreries planétaires pour des aliens et des étoiles exigeantes.",
+  "genre": [
+    "Jeu de gestion",
+    "Cozy Game",
+    "Science-fiction"
+  ],
+  "playMode": "SinglePlayer",
+  "applicationCategory": "Game",
+  "operatingSystem": "PC (Windows, Linux, macOS)",
+  "url": "https://bulut-melissa-25006748.github.io/flexarion/jeu.html",
+  "image": "https://bulut-melissa-25006748.github.io/flexarion/images/starlight-cafe-comptoir.png",
+  "author": {
+    "@type": "Organization",
+    "name": "Flexarion",
+    "url": "https://bulut-melissa-25006748.github.io/flexarion/"
+  },
+  "offers": {
+    "@type": "Offer",
+    "availability": "https://schema.org/PreOrder",
+    "priceCurrency": "EUR",
+    "description": "Modèle payant indie premium, sans microtransactions."
+  }
+}
+  </script>
 </head>
 <body>
-    <nav>
+  <a class="lien-evitement" href="#contenu">Aller directement au contenu</a>
+
+  <header class="site-header">
+    <div class="entete-interieur">
+      <a class="logo-lien" href="index.html" aria-label="Flexarion — Retour à l'accueil">
+        <img src="images/logo-flexarion.svg" alt="Logo Flexarion avec anneau orbital, Saturne et mascotte alien verte" width="256" height="54">
+      </a>
+
+      <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="menu-principal" aria-label="Ouvrir le menu">
+        <span class="nav-toggle-barre" aria-hidden="true"></span>
+      </button>
+
+      <nav class="nav-principale" id="menu-principal" aria-label="Navigation principale">
         <ul>
-            <li><a href="index.html">Accueil</a></li>
-            <li><a href="studio.html">Le studio</a></li>
-            <li><a href="jeu.html">Notre jeu SF</a></li>
+          <li><a href="index.html">Accueil</a></li>
+          <li><a href="studio.html">Le studio</a></li>
+          <li><a href="jeu.html" aria-current="page">Starlight Café</a></li>
+          <li><a href="devlog.html">Devlogs</a></li>
+          <li><a href="contact.html">Contact</a></li>
         </ul>
-    </nav>
-    <main>
-        <h1>Notre projet de Science-Fiction</h1>
-        <p>Découvrez bientôt les mécaniques et l'univers de notre jeu.</p>
-    </main>
+      </nav>
+    </div>
+  </header>
+  <main id="contenu">
+    <section class="hero">
+      <div class="conteneur">
+        <div class="fenetre fenetre--compacte">
+          <div class="fenetre-vitre">
+            <div class="fenetre-contenu">
+              <span class="badge badge--jaune">Jeu phare Flexarion · Modèle payant</span>
+              <h1>Starlight Café : percolateur allumé, galaxie servie.</h1>
+              <p class="chapeau">Prenez place derrière le comptoir en bas à gauche de l’écran, vérifiez vos bocaux d’ingrédients et servez des boissons improbables aux voyageurs de l’espace.</p>
+              <div class="actions">
+                <a class="btn btn--cyan ombre-encre" href="#carnet-recettes">Ouvrir le carnet de recettes</a>
+                <a class="btn btn--creme ombre-corail" href="#roadmap">Voir la feuille de route</a>
+              </div>
+            </div>
+            <div class="planete-deco" aria-hidden="true"></div>
+          </div>
+          <div class="fenetre-rebord">
+            <div class="tasse" aria-hidden="true"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="bloc">
+      <div class="conteneur deux-colonnes">
+        <article class="panneau-comptoir carte-menu ombre-cyan">
+          <span class="etiquette-bois">Univers &amp; Gameplay</span>
+          <h2 class="titre-etoile">Un coffee shop cosmique qui ne manque pas de caractère</h2>
+          <p><strong>Starlight Café</strong> est le premier titre développé par <a href="studio.html">le studio Flexarion</a>. Pensé comme un <a href="https://fr.wikipedia.org/wiki/Jeu_de_gestion" target="_blank" rel="noopener noreferrer">jeu de gestion</a> chaleureux et réactif, il transpose l’atmosphère feutrée d’un <a href="https://fr.wikipedia.org/wiki/Coffee_shop" target="_blank" rel="noopener noreferrer">coffee shop</a> de quartier face à une nuit stellaire vibrante.</p>
+          <p>À l’écran, vous incarnez directement notre <strong>petit barista alien</strong>, posté en bas à gauche avec son tablier et sa toque. Juste devant vous s’étale le comptoir garni de vos bocaux d’ingrédients : poudres lumineuses, grains torréfiés, fruits cosmiques et pâte à biscuit. De l’autre côté du bar, les clients défilent au fil de la journée.</p>
+          <p>Deux grandes familles de clientèle rythment chaque service : les <strong>aliens</strong>, curieux et bavards, prêts à goûter vos mélanges les plus étranges, et les <strong>étoiles</strong>, beaucoup plus exigeantes, qui attendent une exécution rapide et zéro erreur sur la garniture. Ce contraste mêle la douceur émotionnelle de studios comme <a href="https://thunderlotusgames.com/" target="_blank" rel="noopener noreferrer">Thunder Lotus</a> à l’esprit spatial décalé d’<a href="https://www.innersloth.com/" target="_blank" rel="noopener noreferrer">Innersloth</a>.</p>
+          <p>Côté modèle économique, <strong>Starlight Café est un jeu payant</strong> : un achat unique, aucune publicité intempestive, aucun chrono artificiel qui vous force à attendre le lendemain. Pour comprendre comment nos recettes ont été imaginées, jetez un œil à <a href="devlog.html">nos devlogs</a> ou revenez sur <a href="index.html">l’accueil de Flexarion</a>.</p>
+        </article>
+
+        <div class="grille">
+          <figure class="cadre-ecran ombre-corail">
+            <img src="images/starlight-cafe-comptoir.png" alt="Comptoir de Starlight Café par Flexarion : barista alien en bas à gauche, ingrédients et clients étoiles" width="1280" height="720">
+            <figcaption>Maquette de gameplay #1 — Le comptoir du coffee shop, le barista alien, les ingrédients visibles et les clients aliens et étoiles.</figcaption>
+          </figure>
+
+          <figure class="cadre-ecran ombre-violet">
+            <img src="images/starlight-cafe-recettes.png" alt="Interface holographique du bouton Recettes de Starlight Café avec onglets Boissons et Sucreries" width="1280" height="720" loading="lazy">
+            <figcaption>Maquette de gameplay #2 — Le panneau holographique « Recettes de l’espace », séparé entre Boissons et Sucreries.</figcaption>
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <div class="planche" aria-hidden="true"></div>
+
+    <section class="bloc" id="carnet-recettes">
+      <div class="conteneur">
+        <div class="panneau-holo" data-onglets>
+          <div class="holo-entete">BOUTON RECETTES · CARNET HOLOGRAPHIQUE DE STARLIGHT CAFÉ</div>
+          <h2>La carte officielle : 5 boissons &amp; 5 sucreries cosmiques</h2>
+          <p>En partie, un clic sur le bouton <strong>RECETTES</strong> ouvre ce terminal cyan pour vérifier en un clin d’œil les ingrédients et la température demandée. Entre références astronomiques inspirées par les découvertes du <a href="https://cnes.fr/" target="_blank" rel="noopener noreferrer">CNES</a>, de l’<a href="https://www.esa.int/" target="_blank" rel="noopener noreferrer">ESA</a> ou de <a href="https://science.nasa.gov/" target="_blank" rel="noopener noreferrer">NASA Science</a> et clins d’œil absurdes, testez nos deux onglets ci-dessous :</p>
+
+          <div class="carnet-onglets" role="tablist" aria-label="Catégories du carnet de recettes de Starlight Café">
+            <button class="onglet" type="button" role="tab" id="onglet-boissons" aria-controls="panneau-boissons" aria-selected="true" data-hash="boissons">Boissons (5)</button>
+            <button class="onglet" type="button" role="tab" id="onglet-sucreries" aria-controls="panneau-sucreries" aria-selected="false" data-hash="sucreries">Sucreries (5)</button>
+          </div>
+
+          <div role="tabpanel" id="panneau-boissons" aria-labelledby="onglet-boissons">
+            <ul class="recettes-liste">
+              <li class="recette" style="--teinte: #5BFF7A;">
+                <h3>Jus de carotte (vert fluo)</h3>
+                <div class="recette-meta">
+                  <span class="badge badge--froide">Froide</span>
+                  <span class="badge badge--menthe">Boisson humaine</span>
+                </div>
+                <p>Notre spécialité « terrienne » revisitée façon alien : pressé à froid, d’un vert fluo phosphorescent qui fascine les extraterrestres persuadés que les humains boivent ça au petit-déjeuner.</p>
+              </li>
+
+              <li class="recette" style="--teinte: #FF9B7B;">
+                <h3>France à Macron</h3>
+                <div class="recette-meta">
+                  <span class="badge badge--chaude">Chaude</span>
+                  <span class="badge badge--corail">Boisson essence</span>
+                </div>
+                <p>Un grand verre d’essence fumante servi à la pompe du comptoir. La boisson satirique préférée des mécanos de l’espace et des vaisseaux qui tournent à vide en fin de mois.</p>
+              </li>
+
+              <li class="recette" style="--teinte: #B388EB;">
+                <h3>Infusion de poussières d’étoiles</h3>
+                <div class="recette-meta">
+                  <span class="badge badge--chaude">Chaude</span>
+                  <span class="badge badge--violet">Infusion</span>
+                </div>
+                <p>Une théière scintillante infusée lentement à la lueur cosmique. C’est la commande la plus fréquente des clientes étoiles — gare à ne pas la servir tiède.</p>
+              </li>
+
+              <li class="recette" style="--teinte: #FF4D5A;">
+                <h3>Fleuve de Mars</h3>
+                <div class="recette-meta">
+                  <span class="badge badge--froide">Froide</span>
+                  <span class="badge badge--cyan">Soda rouge</span>
+                </div>
+                <p>Une boisson fraîche d’un rouge profond, pétillante et minérale, directement inspirée des canyons ferreux de la planète <a href="https://fr.wikipedia.org/wiki/Mars_(plan%C3%A8te)" target="_blank" rel="noopener noreferrer">Mars</a>.</p>
+              </li>
+
+              <li class="recette" style="--teinte: #8FF0B8;">
+                <h3>Nébuleuse</h3>
+                <div class="recette-meta">
+                  <span class="badge badge--chaude">Chaude</span>
+                  <span class="badge badge--jaune">Café gourmand alien</span>
+                </div>
+                <p>La signature absolue du comptoir : un café gourmand style alien coiffé d’une mousse galactique tourbillonnante, clin d’œil aux nuages de gaz d’une vraie <a href="https://fr.wikipedia.org/wiki/N%C3%A9buleuse" target="_blank" rel="noopener noreferrer">nébuleuse</a>.</p>
+              </li>
+            </ul>
+          </div>
+
+          <div role="tabpanel" id="panneau-sucreries" aria-labelledby="onglet-sucreries" hidden>
+            <ul class="recettes-liste">
+              <li class="recette" style="--teinte: #FFD166;">
+                <h3>Gâteau Soleil</h3>
+                <div class="recette-meta">
+                  <span class="badge badge--jaune">Pâtisserie</span>
+                </div>
+                <p>Un gâteau moelleux en forme de Soleil doré, glacé aux agrumes stellaires. Réchauffe l’humeur de n’importe quel voyageur venu d’une planète glaciale.</p>
+              </li>
+
+              <li class="recette" style="--teinte: #FFE082;">
+                <h3>Cookie Étoile</h3>
+                <div class="recette-meta">
+                  <span class="badge badge--jaune">Biscuit</span>
+                </div>
+                <p>Un grand cookie croquant en forme d’étoile, piqué de pépites brillantes. C’est la douceur de secours quand une cliente étoile commence à s’impatienter au comptoir.</p>
+              </li>
+
+              <li class="recette" style="--teinte: #D49A6A;">
+                <h3>Brownie Saturne</h3>
+                <div class="recette-meta">
+                  <span class="badge badge--corail">Chocolat</span>
+                </div>
+                <p>Un brownie fondant au chocolat noir ceint d’un anneau croquant au caramel, en hommage aux célèbres anneaux de <a href="https://fr.wikipedia.org/wiki/Saturne_(plan%C3%A8te)" target="_blank" rel="noopener noreferrer">Saturne</a>.</p>
+              </li>
+
+              <li class="recette" style="--teinte: #B388EB;">
+                <h3>Muffin</h3>
+                <div class="recette-meta">
+                  <span class="badge badge--violet">Gourmandise</span>
+                </div>
+                <p>Un muffin bien gonflé aux myrtilles cosmiques et au glaçage étoilé, rapide à préparer pendant les coups de feu du soir.</p>
+              </li>
+
+              <li class="recette" style="--teinte: #4CE0D2;" data-sandwich>
+                <h3>Sandwich mystère</h3>
+                <div class="recette-meta">
+                  <span class="badge badge--cyan">Couleur aléatoire</span>
+                </div>
+                <p>Personne au studio ne sait expliquer pourquoi ce sandwich change de couleur à chaque service — menthe, corail, violet ou jaune — mais les aliens en raffolent.</p>
+                <p data-sandwich-nom aria-live="polite">Cette fois, le sandwich est cyan.</p>
+                <button class="btn btn--mini btn--violet ombre-encre" type="button" data-sandwich-btn>Changer la couleur</button>
+              </li>
+            </ul>
+          </div>
+
+          <div class="carnet-actions">
+            <button class="btn btn--jaune btn--mini ombre-encre" type="button" data-commande-hasard>Tirer une commande au hasard</button>
+            <p data-commande-resultat aria-live="polite"></p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="bloc" id="roadmap">
+      <div class="conteneur deux-colonnes">
+        <div class="panneau-holo panneau-holo--corail">
+          <div class="holo-entete">FEUILLE DE ROUTE · PRODUCTION</div>
+          <h2>Où en est le développement de Starlight Café ?</h2>
+          <ol class="roadmap">
+            <li class="roadmap-etape" data-statut="fait">
+              <span class="statut">Déjà réalisé</span>
+              <h3>Identité visuelle, logo &amp; carte complète</h3>
+              <p>Direction artistique Cozy Sci-Fi, design du barista alien, maquettes du comptoir et des deux onglets de recettes (Boissons et Sucreries).</p>
+            </li>
+            <li class="roadmap-etape" data-statut="encours">
+              <span class="statut">En cours de production</span>
+              <h3>Boucle de service &amp; comportements clients</h3>
+              <p>Intégration des préparations au comptoir, différenciation de la patience entre aliens et étoiles exigeantes, et premiers dialogues comiques.</p>
+            </li>
+            <li class="roadmap-etape" data-statut="avenir">
+              <span class="statut">Prochaines étapes</span>
+              <h3>Démo jouable sur Itch.io &amp; ambiance sonore</h3>
+              <p>Musique lo-fi spatiale, bruitages de tasse et de percolateur, puis mise en ligne d’une version testable sur notre page créateur Itch.io.</p>
+            </li>
+          </ol>
+        </div>
+
+        <aside class="panneau-comptoir ombre-jaune">
+          <span class="etiquette-bois">Fiche technique</span>
+          <h3>Starlight Café en bref</h3>
+          <dl class="fiche">
+            <dt>Studio</dt>
+            <dd><a href="studio.html">Flexarion</a> (Aix-en-Provence)</dd>
+            <dt>Genre</dt>
+            <dd>Gestion de café · Cozy Sci-Fi</dd>
+            <dt>Modèle</dt>
+            <dd>Jeu payant (sans microtransactions)</dd>
+            <dt>Plateformes</dt>
+            <dd>PC (démo prévue sur Itch.io)</dd>
+            <dt>Recettes</dt>
+            <dd>5 boissons &amp; 5 sucreries</dd>
+          </dl>
+          <div class="actions">
+            <a class="btn" href="devlog.html">Suivre les devlogs</a>
+            <a class="btn btn--creme ombre-encre" href="contact.html">Accéder au kit presse</a>
+          </div>
+        </aside>
+      </div>
+    </section>
+  </main>
+  <footer class="site-footer">
+    <div class="conteneur footer-grille">
+      <div>
+        <div class="footer-logo">
+          <img src="images/logo-flexarion.svg" alt="Logo du studio indépendant Flexarion" width="218" height="46" loading="lazy">
+        </div>
+        <p><strong>Flexarion</strong> — Studio indépendant de jeux vidéo Cozy Sci-Fi basé à Aix-en-Provence. Du café chaud, des étoiles exigeantes et des jeux de gestion faits main.</p>
+        <p>Conçu et développé par l’équipe : <strong>Mélissa, Anna, Tommy, Kalvin et Ombeline</strong>.</p>
+      </div>
+
+      <div>
+        <h2 class="footer-titre">Explorer le café</h2>
+        <ul class="footer-liste">
+          <li><a href="index.html">Accueil Flexarion</a></li>
+          <li><a href="studio.html">Le studio à Aix-en-Provence</a></li>
+          <li><a href="jeu.html">Starlight Café (jeu phare)</a></li>
+          <li><a href="devlog.html">Journal de devlogs</a></li>
+          <li><a href="contact.html">Contact &amp; Kit presse</a></li>
+        </ul>
+      </div>
+
+      <div>
+        <h2 class="footer-titre">Nous retrouver</h2>
+        <ul class="footer-liste">
+          <li><a href="https://www.instagram.com/flexarionstudio/" target="_blank" rel="noopener noreferrer">Instagram (@flexarionstudio)</a></li>
+          <li><a href="https://flexarionstudio.itch.io" target="_blank" rel="noopener noreferrer">Itch.io (flexarionstudio.itch.io)</a></li>
+          <li><a href="mailto:flexarionstudio@gmail.com">flexarionstudio@gmail.com</a></li>
+          <li>Aix-en-Provence, Provence-Alpes-Côte d’Azur</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="conteneur footer-bas">
+      <p>© <span data-annee>2026</span> Flexarion Studio — Aix-en-Provence · Équipe : Mélissa, Anna, Tommy, Kalvin et Ombeline.</p>
+    </div>
+  </footer>
 </body>
 </html>
