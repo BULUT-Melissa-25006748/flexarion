@@ -15,6 +15,7 @@ L'objectif est d'optimiser le SEO technique, on-page et off-page pour atteindre 
 * **Anna** : Développeur Web
 * **Tommy** : Développeur Web
 * **Ombeline** : Développeur Web
+* **Kalvin** : Développeur Web
 
 ## 🚀 Hébergement & Déploiement
 Le site est codé en HTML/CSS pur et déployé en continu via GitHub Pages, une plateforme autorisée par le règlement, afin de garantir une publication en ligne et une indexation rapide.
